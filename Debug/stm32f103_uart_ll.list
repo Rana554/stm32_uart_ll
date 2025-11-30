@@ -1,0 +1,2717 @@
+
+stm32f103_uart_ll.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   0000010c  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000e10  0800010c  0800010c  0000110c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       0000002c  08000f1c  08000f1c  00001f1c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  08000f48  08000f48  00002004  2**0
+                  CONTENTS
+  4 .ARM          00000000  08000f48  08000f48  00002004  2**0
+                  CONTENTS
+  5 .preinit_array 00000000  08000f48  08000f48  00002004  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000f48  08000f48  00001f48  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08000f4c  08000f4c  00001f4c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000004  20000000  08000f50  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          0000001c  20000004  08000f54  00002004  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000600  20000020  08000f54  00002020  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000029  00000000  00000000  00002004  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   00002b4c  00000000  00000000  0000202d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 00000e72  00000000  00000000  00004b79  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 00000478  00000000  00000000  000059f0  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 00000336  00000000  00000000  00005e68  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  0001199c  00000000  00000000  0000619e  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   00003c84  00000000  00000000  00017b3a  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    0005bb4a  00000000  00000000  0001b7be  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  00077308  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  0000108c  00000000  00000000  0007734c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 00000072  00000000  00000000  000783d8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+0800010c <__do_global_dtors_aux>:
+ 800010c:	b510      	push	{r4, lr}
+ 800010e:	4c05      	ldr	r4, [pc, #20]	@ (8000124 <__do_global_dtors_aux+0x18>)
+ 8000110:	7823      	ldrb	r3, [r4, #0]
+ 8000112:	b933      	cbnz	r3, 8000122 <__do_global_dtors_aux+0x16>
+ 8000114:	4b04      	ldr	r3, [pc, #16]	@ (8000128 <__do_global_dtors_aux+0x1c>)
+ 8000116:	b113      	cbz	r3, 800011e <__do_global_dtors_aux+0x12>
+ 8000118:	4804      	ldr	r0, [pc, #16]	@ (800012c <__do_global_dtors_aux+0x20>)
+ 800011a:	f3af 8000 	nop.w
+ 800011e:	2301      	movs	r3, #1
+ 8000120:	7023      	strb	r3, [r4, #0]
+ 8000122:	bd10      	pop	{r4, pc}
+ 8000124:	20000004 	.word	0x20000004
+ 8000128:	00000000 	.word	0x00000000
+ 800012c:	08000f04 	.word	0x08000f04
+
+08000130 <frame_dummy>:
+ 8000130:	b508      	push	{r3, lr}
+ 8000132:	4b03      	ldr	r3, [pc, #12]	@ (8000140 <frame_dummy+0x10>)
+ 8000134:	b11b      	cbz	r3, 800013e <frame_dummy+0xe>
+ 8000136:	4903      	ldr	r1, [pc, #12]	@ (8000144 <frame_dummy+0x14>)
+ 8000138:	4803      	ldr	r0, [pc, #12]	@ (8000148 <frame_dummy+0x18>)
+ 800013a:	f3af 8000 	nop.w
+ 800013e:	bd08      	pop	{r3, pc}
+ 8000140:	00000000 	.word	0x00000000
+ 8000144:	20000008 	.word	0x20000008
+ 8000148:	08000f04 	.word	0x08000f04
+
+0800014c <__NVIC_SetPriorityGrouping>:
+           In case of a conflict between priority grouping and available
+           priority bits (__NVIC_PRIO_BITS), the smallest possible priority group is set.
+  \param [in]      PriorityGroup  Priority grouping field.
+ */
+__STATIC_INLINE void __NVIC_SetPriorityGrouping(uint32_t PriorityGroup)
+{
+ 800014c:	b480      	push	{r7}
+ 800014e:	b085      	sub	sp, #20
+ 8000150:	af00      	add	r7, sp, #0
+ 8000152:	6078      	str	r0, [r7, #4]
+  uint32_t reg_value;
+  uint32_t PriorityGroupTmp = (PriorityGroup & (uint32_t)0x07UL);             /* only values 0..7 are used          */
+ 8000154:	687b      	ldr	r3, [r7, #4]
+ 8000156:	f003 0307 	and.w	r3, r3, #7
+ 800015a:	60fb      	str	r3, [r7, #12]
+
+  reg_value  =  SCB->AIRCR;                                                   /* read old register configuration    */
+ 800015c:	4b0c      	ldr	r3, [pc, #48]	@ (8000190 <__NVIC_SetPriorityGrouping+0x44>)
+ 800015e:	68db      	ldr	r3, [r3, #12]
+ 8000160:	60bb      	str	r3, [r7, #8]
+  reg_value &= ~((uint32_t)(SCB_AIRCR_VECTKEY_Msk | SCB_AIRCR_PRIGROUP_Msk)); /* clear bits to change               */
+ 8000162:	68ba      	ldr	r2, [r7, #8]
+ 8000164:	f64f 03ff 	movw	r3, #63743	@ 0xf8ff
+ 8000168:	4013      	ands	r3, r2
+ 800016a:	60bb      	str	r3, [r7, #8]
+  reg_value  =  (reg_value                                   |
+                ((uint32_t)0x5FAUL << SCB_AIRCR_VECTKEY_Pos) |
+                (PriorityGroupTmp << SCB_AIRCR_PRIGROUP_Pos) );               /* Insert write key and priority group */
+ 800016c:	68fb      	ldr	r3, [r7, #12]
+ 800016e:	021a      	lsls	r2, r3, #8
+                ((uint32_t)0x5FAUL << SCB_AIRCR_VECTKEY_Pos) |
+ 8000170:	68bb      	ldr	r3, [r7, #8]
+ 8000172:	4313      	orrs	r3, r2
+  reg_value  =  (reg_value                                   |
+ 8000174:	f043 63bf 	orr.w	r3, r3, #100139008	@ 0x5f80000
+ 8000178:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 800017c:	60bb      	str	r3, [r7, #8]
+  SCB->AIRCR =  reg_value;
+ 800017e:	4a04      	ldr	r2, [pc, #16]	@ (8000190 <__NVIC_SetPriorityGrouping+0x44>)
+ 8000180:	68bb      	ldr	r3, [r7, #8]
+ 8000182:	60d3      	str	r3, [r2, #12]
+}
+ 8000184:	bf00      	nop
+ 8000186:	3714      	adds	r7, #20
+ 8000188:	46bd      	mov	sp, r7
+ 800018a:	bc80      	pop	{r7}
+ 800018c:	4770      	bx	lr
+ 800018e:	bf00      	nop
+ 8000190:	e000ed00 	.word	0xe000ed00
+
+08000194 <__NVIC_GetPriorityGrouping>:
+  \brief   Get Priority Grouping
+  \details Reads the priority grouping field from the NVIC Interrupt Controller.
+  \return                Priority grouping field (SCB->AIRCR [10:8] PRIGROUP field).
+ */
+__STATIC_INLINE uint32_t __NVIC_GetPriorityGrouping(void)
+{
+ 8000194:	b480      	push	{r7}
+ 8000196:	af00      	add	r7, sp, #0
+  return ((uint32_t)((SCB->AIRCR & SCB_AIRCR_PRIGROUP_Msk) >> SCB_AIRCR_PRIGROUP_Pos));
+ 8000198:	4b04      	ldr	r3, [pc, #16]	@ (80001ac <__NVIC_GetPriorityGrouping+0x18>)
+ 800019a:	68db      	ldr	r3, [r3, #12]
+ 800019c:	0a1b      	lsrs	r3, r3, #8
+ 800019e:	f003 0307 	and.w	r3, r3, #7
+}
+ 80001a2:	4618      	mov	r0, r3
+ 80001a4:	46bd      	mov	sp, r7
+ 80001a6:	bc80      	pop	{r7}
+ 80001a8:	4770      	bx	lr
+ 80001aa:	bf00      	nop
+ 80001ac:	e000ed00 	.word	0xe000ed00
+
+080001b0 <__NVIC_SetPriority>:
+  \param [in]      IRQn  Interrupt number.
+  \param [in]  priority  Priority to set.
+  \note    The priority cannot be set for every processor exception.
+ */
+__STATIC_INLINE void __NVIC_SetPriority(IRQn_Type IRQn, uint32_t priority)
+{
+ 80001b0:	b480      	push	{r7}
+ 80001b2:	b083      	sub	sp, #12
+ 80001b4:	af00      	add	r7, sp, #0
+ 80001b6:	4603      	mov	r3, r0
+ 80001b8:	6039      	str	r1, [r7, #0]
+ 80001ba:	71fb      	strb	r3, [r7, #7]
+  if ((int32_t)(IRQn) >= 0)
+ 80001bc:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 80001c0:	2b00      	cmp	r3, #0
+ 80001c2:	db0a      	blt.n	80001da <__NVIC_SetPriority+0x2a>
+  {
+    NVIC->IP[((uint32_t)IRQn)]               = (uint8_t)((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL);
+ 80001c4:	683b      	ldr	r3, [r7, #0]
+ 80001c6:	b2da      	uxtb	r2, r3
+ 80001c8:	490c      	ldr	r1, [pc, #48]	@ (80001fc <__NVIC_SetPriority+0x4c>)
+ 80001ca:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 80001ce:	0112      	lsls	r2, r2, #4
+ 80001d0:	b2d2      	uxtb	r2, r2
+ 80001d2:	440b      	add	r3, r1
+ 80001d4:	f883 2300 	strb.w	r2, [r3, #768]	@ 0x300
+  }
+  else
+  {
+    SCB->SHP[(((uint32_t)IRQn) & 0xFUL)-4UL] = (uint8_t)((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL);
+  }
+}
+ 80001d8:	e00a      	b.n	80001f0 <__NVIC_SetPriority+0x40>
+    SCB->SHP[(((uint32_t)IRQn) & 0xFUL)-4UL] = (uint8_t)((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL);
+ 80001da:	683b      	ldr	r3, [r7, #0]
+ 80001dc:	b2da      	uxtb	r2, r3
+ 80001de:	4908      	ldr	r1, [pc, #32]	@ (8000200 <__NVIC_SetPriority+0x50>)
+ 80001e0:	79fb      	ldrb	r3, [r7, #7]
+ 80001e2:	f003 030f 	and.w	r3, r3, #15
+ 80001e6:	3b04      	subs	r3, #4
+ 80001e8:	0112      	lsls	r2, r2, #4
+ 80001ea:	b2d2      	uxtb	r2, r2
+ 80001ec:	440b      	add	r3, r1
+ 80001ee:	761a      	strb	r2, [r3, #24]
+}
+ 80001f0:	bf00      	nop
+ 80001f2:	370c      	adds	r7, #12
+ 80001f4:	46bd      	mov	sp, r7
+ 80001f6:	bc80      	pop	{r7}
+ 80001f8:	4770      	bx	lr
+ 80001fa:	bf00      	nop
+ 80001fc:	e000e100 	.word	0xe000e100
+ 8000200:	e000ed00 	.word	0xe000ed00
+
+08000204 <NVIC_EncodePriority>:
+  \param [in]   PreemptPriority  Preemptive priority value (starting from 0).
+  \param [in]       SubPriority  Subpriority value (starting from 0).
+  \return                        Encoded priority. Value can be used in the function \ref NVIC_SetPriority().
+ */
+__STATIC_INLINE uint32_t NVIC_EncodePriority (uint32_t PriorityGroup, uint32_t PreemptPriority, uint32_t SubPriority)
+{
+ 8000204:	b480      	push	{r7}
+ 8000206:	b089      	sub	sp, #36	@ 0x24
+ 8000208:	af00      	add	r7, sp, #0
+ 800020a:	60f8      	str	r0, [r7, #12]
+ 800020c:	60b9      	str	r1, [r7, #8]
+ 800020e:	607a      	str	r2, [r7, #4]
+  uint32_t PriorityGroupTmp = (PriorityGroup & (uint32_t)0x07UL);   /* only values 0..7 are used          */
+ 8000210:	68fb      	ldr	r3, [r7, #12]
+ 8000212:	f003 0307 	and.w	r3, r3, #7
+ 8000216:	61fb      	str	r3, [r7, #28]
+  uint32_t PreemptPriorityBits;
+  uint32_t SubPriorityBits;
+
+  PreemptPriorityBits = ((7UL - PriorityGroupTmp) > (uint32_t)(__NVIC_PRIO_BITS)) ? (uint32_t)(__NVIC_PRIO_BITS) : (uint32_t)(7UL - PriorityGroupTmp);
+ 8000218:	69fb      	ldr	r3, [r7, #28]
+ 800021a:	f1c3 0307 	rsb	r3, r3, #7
+ 800021e:	2b04      	cmp	r3, #4
+ 8000220:	bf28      	it	cs
+ 8000222:	2304      	movcs	r3, #4
+ 8000224:	61bb      	str	r3, [r7, #24]
+  SubPriorityBits     = ((PriorityGroupTmp + (uint32_t)(__NVIC_PRIO_BITS)) < (uint32_t)7UL) ? (uint32_t)0UL : (uint32_t)((PriorityGroupTmp - 7UL) + (uint32_t)(__NVIC_PRIO_BITS));
+ 8000226:	69fb      	ldr	r3, [r7, #28]
+ 8000228:	3304      	adds	r3, #4
+ 800022a:	2b06      	cmp	r3, #6
+ 800022c:	d902      	bls.n	8000234 <NVIC_EncodePriority+0x30>
+ 800022e:	69fb      	ldr	r3, [r7, #28]
+ 8000230:	3b03      	subs	r3, #3
+ 8000232:	e000      	b.n	8000236 <NVIC_EncodePriority+0x32>
+ 8000234:	2300      	movs	r3, #0
+ 8000236:	617b      	str	r3, [r7, #20]
+
+  return (
+           ((PreemptPriority & (uint32_t)((1UL << (PreemptPriorityBits)) - 1UL)) << SubPriorityBits) |
+ 8000238:	f04f 32ff 	mov.w	r2, #4294967295
+ 800023c:	69bb      	ldr	r3, [r7, #24]
+ 800023e:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000242:	43da      	mvns	r2, r3
+ 8000244:	68bb      	ldr	r3, [r7, #8]
+ 8000246:	401a      	ands	r2, r3
+ 8000248:	697b      	ldr	r3, [r7, #20]
+ 800024a:	409a      	lsls	r2, r3
+           ((SubPriority     & (uint32_t)((1UL << (SubPriorityBits    )) - 1UL)))
+ 800024c:	f04f 31ff 	mov.w	r1, #4294967295
+ 8000250:	697b      	ldr	r3, [r7, #20]
+ 8000252:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000256:	43d9      	mvns	r1, r3
+ 8000258:	687b      	ldr	r3, [r7, #4]
+ 800025a:	400b      	ands	r3, r1
+           ((PreemptPriority & (uint32_t)((1UL << (PreemptPriorityBits)) - 1UL)) << SubPriorityBits) |
+ 800025c:	4313      	orrs	r3, r2
+         );
+}
+ 800025e:	4618      	mov	r0, r3
+ 8000260:	3724      	adds	r7, #36	@ 0x24
+ 8000262:	46bd      	mov	sp, r7
+ 8000264:	bc80      	pop	{r7}
+ 8000266:	4770      	bx	lr
+
+08000268 <LL_RCC_HSI_Enable>:
+  * @brief  Enable HSI oscillator
+  * @rmtoll CR           HSION         LL_RCC_HSI_Enable
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_HSI_Enable(void)
+{
+ 8000268:	b480      	push	{r7}
+ 800026a:	af00      	add	r7, sp, #0
+  SET_BIT(RCC->CR, RCC_CR_HSION);
+ 800026c:	4b04      	ldr	r3, [pc, #16]	@ (8000280 <LL_RCC_HSI_Enable+0x18>)
+ 800026e:	681b      	ldr	r3, [r3, #0]
+ 8000270:	4a03      	ldr	r2, [pc, #12]	@ (8000280 <LL_RCC_HSI_Enable+0x18>)
+ 8000272:	f043 0301 	orr.w	r3, r3, #1
+ 8000276:	6013      	str	r3, [r2, #0]
+}
+ 8000278:	bf00      	nop
+ 800027a:	46bd      	mov	sp, r7
+ 800027c:	bc80      	pop	{r7}
+ 800027e:	4770      	bx	lr
+ 8000280:	40021000 	.word	0x40021000
+
+08000284 <LL_RCC_HSI_IsReady>:
+  * @brief  Check if HSI clock is ready
+  * @rmtoll CR           HSIRDY        LL_RCC_HSI_IsReady
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t LL_RCC_HSI_IsReady(void)
+{
+ 8000284:	b480      	push	{r7}
+ 8000286:	af00      	add	r7, sp, #0
+  return (READ_BIT(RCC->CR, RCC_CR_HSIRDY) == (RCC_CR_HSIRDY));
+ 8000288:	4b06      	ldr	r3, [pc, #24]	@ (80002a4 <LL_RCC_HSI_IsReady+0x20>)
+ 800028a:	681b      	ldr	r3, [r3, #0]
+ 800028c:	f003 0302 	and.w	r3, r3, #2
+ 8000290:	2b02      	cmp	r3, #2
+ 8000292:	bf0c      	ite	eq
+ 8000294:	2301      	moveq	r3, #1
+ 8000296:	2300      	movne	r3, #0
+ 8000298:	b2db      	uxtb	r3, r3
+}
+ 800029a:	4618      	mov	r0, r3
+ 800029c:	46bd      	mov	sp, r7
+ 800029e:	bc80      	pop	{r7}
+ 80002a0:	4770      	bx	lr
+ 80002a2:	bf00      	nop
+ 80002a4:	40021000 	.word	0x40021000
+
+080002a8 <LL_RCC_HSI_SetCalibTrimming>:
+  * @rmtoll CR        HSITRIM       LL_RCC_HSI_SetCalibTrimming
+  * @param  Value between Min_Data = 0x00 and Max_Data = 0x1F
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_HSI_SetCalibTrimming(uint32_t Value)
+{
+ 80002a8:	b480      	push	{r7}
+ 80002aa:	b083      	sub	sp, #12
+ 80002ac:	af00      	add	r7, sp, #0
+ 80002ae:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(RCC->CR, RCC_CR_HSITRIM, Value << RCC_CR_HSITRIM_Pos);
+ 80002b0:	4b06      	ldr	r3, [pc, #24]	@ (80002cc <LL_RCC_HSI_SetCalibTrimming+0x24>)
+ 80002b2:	681b      	ldr	r3, [r3, #0]
+ 80002b4:	f023 02f8 	bic.w	r2, r3, #248	@ 0xf8
+ 80002b8:	687b      	ldr	r3, [r7, #4]
+ 80002ba:	00db      	lsls	r3, r3, #3
+ 80002bc:	4903      	ldr	r1, [pc, #12]	@ (80002cc <LL_RCC_HSI_SetCalibTrimming+0x24>)
+ 80002be:	4313      	orrs	r3, r2
+ 80002c0:	600b      	str	r3, [r1, #0]
+}
+ 80002c2:	bf00      	nop
+ 80002c4:	370c      	adds	r7, #12
+ 80002c6:	46bd      	mov	sp, r7
+ 80002c8:	bc80      	pop	{r7}
+ 80002ca:	4770      	bx	lr
+ 80002cc:	40021000 	.word	0x40021000
+
+080002d0 <LL_RCC_SetSysClkSource>:
+  *         @arg @ref LL_RCC_SYS_CLKSOURCE_HSE
+  *         @arg @ref LL_RCC_SYS_CLKSOURCE_PLL
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_SetSysClkSource(uint32_t Source)
+{
+ 80002d0:	b480      	push	{r7}
+ 80002d2:	b083      	sub	sp, #12
+ 80002d4:	af00      	add	r7, sp, #0
+ 80002d6:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(RCC->CFGR, RCC_CFGR_SW, Source);
+ 80002d8:	4b06      	ldr	r3, [pc, #24]	@ (80002f4 <LL_RCC_SetSysClkSource+0x24>)
+ 80002da:	685b      	ldr	r3, [r3, #4]
+ 80002dc:	f023 0203 	bic.w	r2, r3, #3
+ 80002e0:	4904      	ldr	r1, [pc, #16]	@ (80002f4 <LL_RCC_SetSysClkSource+0x24>)
+ 80002e2:	687b      	ldr	r3, [r7, #4]
+ 80002e4:	4313      	orrs	r3, r2
+ 80002e6:	604b      	str	r3, [r1, #4]
+}
+ 80002e8:	bf00      	nop
+ 80002ea:	370c      	adds	r7, #12
+ 80002ec:	46bd      	mov	sp, r7
+ 80002ee:	bc80      	pop	{r7}
+ 80002f0:	4770      	bx	lr
+ 80002f2:	bf00      	nop
+ 80002f4:	40021000 	.word	0x40021000
+
+080002f8 <LL_RCC_GetSysClkSource>:
+  *         @arg @ref LL_RCC_SYS_CLKSOURCE_STATUS_HSI
+  *         @arg @ref LL_RCC_SYS_CLKSOURCE_STATUS_HSE
+  *         @arg @ref LL_RCC_SYS_CLKSOURCE_STATUS_PLL
+  */
+__STATIC_INLINE uint32_t LL_RCC_GetSysClkSource(void)
+{
+ 80002f8:	b480      	push	{r7}
+ 80002fa:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_SWS));
+ 80002fc:	4b03      	ldr	r3, [pc, #12]	@ (800030c <LL_RCC_GetSysClkSource+0x14>)
+ 80002fe:	685b      	ldr	r3, [r3, #4]
+ 8000300:	f003 030c 	and.w	r3, r3, #12
+}
+ 8000304:	4618      	mov	r0, r3
+ 8000306:	46bd      	mov	sp, r7
+ 8000308:	bc80      	pop	{r7}
+ 800030a:	4770      	bx	lr
+ 800030c:	40021000 	.word	0x40021000
+
+08000310 <LL_RCC_SetAHBPrescaler>:
+  *         @arg @ref LL_RCC_SYSCLK_DIV_256
+  *         @arg @ref LL_RCC_SYSCLK_DIV_512
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_SetAHBPrescaler(uint32_t Prescaler)
+{
+ 8000310:	b480      	push	{r7}
+ 8000312:	b083      	sub	sp, #12
+ 8000314:	af00      	add	r7, sp, #0
+ 8000316:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(RCC->CFGR, RCC_CFGR_HPRE, Prescaler);
+ 8000318:	4b06      	ldr	r3, [pc, #24]	@ (8000334 <LL_RCC_SetAHBPrescaler+0x24>)
+ 800031a:	685b      	ldr	r3, [r3, #4]
+ 800031c:	f023 02f0 	bic.w	r2, r3, #240	@ 0xf0
+ 8000320:	4904      	ldr	r1, [pc, #16]	@ (8000334 <LL_RCC_SetAHBPrescaler+0x24>)
+ 8000322:	687b      	ldr	r3, [r7, #4]
+ 8000324:	4313      	orrs	r3, r2
+ 8000326:	604b      	str	r3, [r1, #4]
+}
+ 8000328:	bf00      	nop
+ 800032a:	370c      	adds	r7, #12
+ 800032c:	46bd      	mov	sp, r7
+ 800032e:	bc80      	pop	{r7}
+ 8000330:	4770      	bx	lr
+ 8000332:	bf00      	nop
+ 8000334:	40021000 	.word	0x40021000
+
+08000338 <LL_RCC_SetAPB1Prescaler>:
+  *         @arg @ref LL_RCC_APB1_DIV_8
+  *         @arg @ref LL_RCC_APB1_DIV_16
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_SetAPB1Prescaler(uint32_t Prescaler)
+{
+ 8000338:	b480      	push	{r7}
+ 800033a:	b083      	sub	sp, #12
+ 800033c:	af00      	add	r7, sp, #0
+ 800033e:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(RCC->CFGR, RCC_CFGR_PPRE1, Prescaler);
+ 8000340:	4b06      	ldr	r3, [pc, #24]	@ (800035c <LL_RCC_SetAPB1Prescaler+0x24>)
+ 8000342:	685b      	ldr	r3, [r3, #4]
+ 8000344:	f423 62e0 	bic.w	r2, r3, #1792	@ 0x700
+ 8000348:	4904      	ldr	r1, [pc, #16]	@ (800035c <LL_RCC_SetAPB1Prescaler+0x24>)
+ 800034a:	687b      	ldr	r3, [r7, #4]
+ 800034c:	4313      	orrs	r3, r2
+ 800034e:	604b      	str	r3, [r1, #4]
+}
+ 8000350:	bf00      	nop
+ 8000352:	370c      	adds	r7, #12
+ 8000354:	46bd      	mov	sp, r7
+ 8000356:	bc80      	pop	{r7}
+ 8000358:	4770      	bx	lr
+ 800035a:	bf00      	nop
+ 800035c:	40021000 	.word	0x40021000
+
+08000360 <LL_RCC_SetAPB2Prescaler>:
+  *         @arg @ref LL_RCC_APB2_DIV_8
+  *         @arg @ref LL_RCC_APB2_DIV_16
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_SetAPB2Prescaler(uint32_t Prescaler)
+{
+ 8000360:	b480      	push	{r7}
+ 8000362:	b083      	sub	sp, #12
+ 8000364:	af00      	add	r7, sp, #0
+ 8000366:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(RCC->CFGR, RCC_CFGR_PPRE2, Prescaler);
+ 8000368:	4b06      	ldr	r3, [pc, #24]	@ (8000384 <LL_RCC_SetAPB2Prescaler+0x24>)
+ 800036a:	685b      	ldr	r3, [r3, #4]
+ 800036c:	f423 5260 	bic.w	r2, r3, #14336	@ 0x3800
+ 8000370:	4904      	ldr	r1, [pc, #16]	@ (8000384 <LL_RCC_SetAPB2Prescaler+0x24>)
+ 8000372:	687b      	ldr	r3, [r7, #4]
+ 8000374:	4313      	orrs	r3, r2
+ 8000376:	604b      	str	r3, [r1, #4]
+}
+ 8000378:	bf00      	nop
+ 800037a:	370c      	adds	r7, #12
+ 800037c:	46bd      	mov	sp, r7
+ 800037e:	bc80      	pop	{r7}
+ 8000380:	4770      	bx	lr
+ 8000382:	bf00      	nop
+ 8000384:	40021000 	.word	0x40021000
+
+08000388 <LL_APB1_GRP1_EnableClock>:
+  *
+  *         (*) value not defined in all devices.
+  * @retval None
+*/
+__STATIC_INLINE void LL_APB1_GRP1_EnableClock(uint32_t Periphs)
+{
+ 8000388:	b480      	push	{r7}
+ 800038a:	b085      	sub	sp, #20
+ 800038c:	af00      	add	r7, sp, #0
+ 800038e:	6078      	str	r0, [r7, #4]
+  __IO uint32_t tmpreg;
+  SET_BIT(RCC->APB1ENR, Periphs);
+ 8000390:	4b08      	ldr	r3, [pc, #32]	@ (80003b4 <LL_APB1_GRP1_EnableClock+0x2c>)
+ 8000392:	69da      	ldr	r2, [r3, #28]
+ 8000394:	4907      	ldr	r1, [pc, #28]	@ (80003b4 <LL_APB1_GRP1_EnableClock+0x2c>)
+ 8000396:	687b      	ldr	r3, [r7, #4]
+ 8000398:	4313      	orrs	r3, r2
+ 800039a:	61cb      	str	r3, [r1, #28]
+  /* Delay after an RCC peripheral clock enabling */
+  tmpreg = READ_BIT(RCC->APB1ENR, Periphs);
+ 800039c:	4b05      	ldr	r3, [pc, #20]	@ (80003b4 <LL_APB1_GRP1_EnableClock+0x2c>)
+ 800039e:	69da      	ldr	r2, [r3, #28]
+ 80003a0:	687b      	ldr	r3, [r7, #4]
+ 80003a2:	4013      	ands	r3, r2
+ 80003a4:	60fb      	str	r3, [r7, #12]
+  (void)tmpreg;
+ 80003a6:	68fb      	ldr	r3, [r7, #12]
+}
+ 80003a8:	bf00      	nop
+ 80003aa:	3714      	adds	r7, #20
+ 80003ac:	46bd      	mov	sp, r7
+ 80003ae:	bc80      	pop	{r7}
+ 80003b0:	4770      	bx	lr
+ 80003b2:	bf00      	nop
+ 80003b4:	40021000 	.word	0x40021000
+
+080003b8 <LL_APB2_GRP1_EnableClock>:
+  *
+  *         (*) value not defined in all devices.
+  * @retval None
+*/
+__STATIC_INLINE void LL_APB2_GRP1_EnableClock(uint32_t Periphs)
+{
+ 80003b8:	b480      	push	{r7}
+ 80003ba:	b085      	sub	sp, #20
+ 80003bc:	af00      	add	r7, sp, #0
+ 80003be:	6078      	str	r0, [r7, #4]
+  __IO uint32_t tmpreg;
+  SET_BIT(RCC->APB2ENR, Periphs);
+ 80003c0:	4b08      	ldr	r3, [pc, #32]	@ (80003e4 <LL_APB2_GRP1_EnableClock+0x2c>)
+ 80003c2:	699a      	ldr	r2, [r3, #24]
+ 80003c4:	4907      	ldr	r1, [pc, #28]	@ (80003e4 <LL_APB2_GRP1_EnableClock+0x2c>)
+ 80003c6:	687b      	ldr	r3, [r7, #4]
+ 80003c8:	4313      	orrs	r3, r2
+ 80003ca:	618b      	str	r3, [r1, #24]
+  /* Delay after an RCC peripheral clock enabling */
+  tmpreg = READ_BIT(RCC->APB2ENR, Periphs);
+ 80003cc:	4b05      	ldr	r3, [pc, #20]	@ (80003e4 <LL_APB2_GRP1_EnableClock+0x2c>)
+ 80003ce:	699a      	ldr	r2, [r3, #24]
+ 80003d0:	687b      	ldr	r3, [r7, #4]
+ 80003d2:	4013      	ands	r3, r2
+ 80003d4:	60fb      	str	r3, [r7, #12]
+  (void)tmpreg;
+ 80003d6:	68fb      	ldr	r3, [r7, #12]
+}
+ 80003d8:	bf00      	nop
+ 80003da:	3714      	adds	r7, #20
+ 80003dc:	46bd      	mov	sp, r7
+ 80003de:	bc80      	pop	{r7}
+ 80003e0:	4770      	bx	lr
+ 80003e2:	bf00      	nop
+ 80003e4:	40021000 	.word	0x40021000
+
+080003e8 <LL_FLASH_SetLatency>:
+  *         @arg @ref LL_FLASH_LATENCY_1
+  *         @arg @ref LL_FLASH_LATENCY_2
+  * @retval None
+  */
+__STATIC_INLINE void LL_FLASH_SetLatency(uint32_t Latency)
+{
+ 80003e8:	b480      	push	{r7}
+ 80003ea:	b083      	sub	sp, #12
+ 80003ec:	af00      	add	r7, sp, #0
+ 80003ee:	6078      	str	r0, [r7, #4]
+  MODIFY_REG(FLASH->ACR, FLASH_ACR_LATENCY, Latency);
+ 80003f0:	4b06      	ldr	r3, [pc, #24]	@ (800040c <LL_FLASH_SetLatency+0x24>)
+ 80003f2:	681b      	ldr	r3, [r3, #0]
+ 80003f4:	f023 0207 	bic.w	r2, r3, #7
+ 80003f8:	4904      	ldr	r1, [pc, #16]	@ (800040c <LL_FLASH_SetLatency+0x24>)
+ 80003fa:	687b      	ldr	r3, [r7, #4]
+ 80003fc:	4313      	orrs	r3, r2
+ 80003fe:	600b      	str	r3, [r1, #0]
+}
+ 8000400:	bf00      	nop
+ 8000402:	370c      	adds	r7, #12
+ 8000404:	46bd      	mov	sp, r7
+ 8000406:	bc80      	pop	{r7}
+ 8000408:	4770      	bx	lr
+ 800040a:	bf00      	nop
+ 800040c:	40022000 	.word	0x40022000
+
+08000410 <LL_FLASH_GetLatency>:
+  *         @arg @ref LL_FLASH_LATENCY_0
+  *         @arg @ref LL_FLASH_LATENCY_1
+  *         @arg @ref LL_FLASH_LATENCY_2
+  */
+__STATIC_INLINE uint32_t LL_FLASH_GetLatency(void)
+{
+ 8000410:	b480      	push	{r7}
+ 8000412:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(FLASH->ACR, FLASH_ACR_LATENCY));
+ 8000414:	4b03      	ldr	r3, [pc, #12]	@ (8000424 <LL_FLASH_GetLatency+0x14>)
+ 8000416:	681b      	ldr	r3, [r3, #0]
+ 8000418:	f003 0307 	and.w	r3, r3, #7
+}
+ 800041c:	4618      	mov	r0, r3
+ 800041e:	46bd      	mov	sp, r7
+ 8000420:	bc80      	pop	{r7}
+ 8000422:	4770      	bx	lr
+ 8000424:	40022000 	.word	0x40022000
+
+08000428 <LL_USART_Enable>:
+  * @rmtoll CR1          UE            LL_USART_Enable
+  * @param  USARTx USART Instance
+  * @retval None
+  */
+__STATIC_INLINE void LL_USART_Enable(USART_TypeDef *USARTx)
+{
+ 8000428:	b480      	push	{r7}
+ 800042a:	b083      	sub	sp, #12
+ 800042c:	af00      	add	r7, sp, #0
+ 800042e:	6078      	str	r0, [r7, #4]
+  SET_BIT(USARTx->CR1, USART_CR1_UE);
+ 8000430:	687b      	ldr	r3, [r7, #4]
+ 8000432:	68db      	ldr	r3, [r3, #12]
+ 8000434:	f443 5200 	orr.w	r2, r3, #8192	@ 0x2000
+ 8000438:	687b      	ldr	r3, [r7, #4]
+ 800043a:	60da      	str	r2, [r3, #12]
+}
+ 800043c:	bf00      	nop
+ 800043e:	370c      	adds	r7, #12
+ 8000440:	46bd      	mov	sp, r7
+ 8000442:	bc80      	pop	{r7}
+ 8000444:	4770      	bx	lr
+
+08000446 <LL_USART_ConfigAsyncMode>:
+  *         CR3          HDSEL         LL_USART_ConfigAsyncMode
+  * @param  USARTx USART Instance
+  * @retval None
+  */
+__STATIC_INLINE void LL_USART_ConfigAsyncMode(USART_TypeDef *USARTx)
+{
+ 8000446:	b480      	push	{r7}
+ 8000448:	b083      	sub	sp, #12
+ 800044a:	af00      	add	r7, sp, #0
+ 800044c:	6078      	str	r0, [r7, #4]
+  /* In Asynchronous mode, the following bits must be kept cleared:
+  - LINEN, CLKEN bits in the USART_CR2 register,
+  - SCEN, IREN and HDSEL bits in the USART_CR3 register.*/
+  CLEAR_BIT(USARTx->CR2, (USART_CR2_LINEN | USART_CR2_CLKEN));
+ 800044e:	687b      	ldr	r3, [r7, #4]
+ 8000450:	691b      	ldr	r3, [r3, #16]
+ 8000452:	f423 4290 	bic.w	r2, r3, #18432	@ 0x4800
+ 8000456:	687b      	ldr	r3, [r7, #4]
+ 8000458:	611a      	str	r2, [r3, #16]
+  CLEAR_BIT(USARTx->CR3, (USART_CR3_SCEN | USART_CR3_IREN | USART_CR3_HDSEL));
+ 800045a:	687b      	ldr	r3, [r7, #4]
+ 800045c:	695b      	ldr	r3, [r3, #20]
+ 800045e:	f023 022a 	bic.w	r2, r3, #42	@ 0x2a
+ 8000462:	687b      	ldr	r3, [r7, #4]
+ 8000464:	615a      	str	r2, [r3, #20]
+}
+ 8000466:	bf00      	nop
+ 8000468:	370c      	adds	r7, #12
+ 800046a:	46bd      	mov	sp, r7
+ 800046c:	bc80      	pop	{r7}
+ 800046e:	4770      	bx	lr
+
+08000470 <LL_GPIO_AF_DisableRemap_SWJ>:
+  * @rmtoll MAPR          SWJ_CFG           LL_GPIO_AF_DisableRemap_SWJ
+  * @note  DISABLE: JTAG-DP Disabled and SW-DP Disabled
+  * @retval None
+  */
+__STATIC_INLINE void LL_GPIO_AF_DisableRemap_SWJ(void)
+{
+ 8000470:	b480      	push	{r7}
+ 8000472:	af00      	add	r7, sp, #0
+  MODIFY_REG(AFIO->MAPR, AFIO_MAPR_SWJ_CFG, AFIO_MAPR_SWJ_CFG_DISABLE);
+ 8000474:	4b05      	ldr	r3, [pc, #20]	@ (800048c <LL_GPIO_AF_DisableRemap_SWJ+0x1c>)
+ 8000476:	685b      	ldr	r3, [r3, #4]
+ 8000478:	f023 63e0 	bic.w	r3, r3, #117440512	@ 0x7000000
+ 800047c:	4a03      	ldr	r2, [pc, #12]	@ (800048c <LL_GPIO_AF_DisableRemap_SWJ+0x1c>)
+ 800047e:	f043 6380 	orr.w	r3, r3, #67108864	@ 0x4000000
+ 8000482:	6053      	str	r3, [r2, #4]
+}
+ 8000484:	bf00      	nop
+ 8000486:	46bd      	mov	sp, r7
+ 8000488:	bc80      	pop	{r7}
+ 800048a:	4770      	bx	lr
+ 800048c:	40010000 	.word	0x40010000
+
+08000490 <main>:
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+ 8000490:	b580      	push	{r7, lr}
+ 8000492:	af00      	add	r7, sp, #0
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_AFIO);
+ 8000494:	2001      	movs	r0, #1
+ 8000496:	f7ff ff8f 	bl	80003b8 <LL_APB2_GRP1_EnableClock>
+  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);
+ 800049a:	f04f 5080 	mov.w	r0, #268435456	@ 0x10000000
+ 800049e:	f7ff ff73 	bl	8000388 <LL_APB1_GRP1_EnableClock>
+
+  /* System interrupt init*/
+  NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+ 80004a2:	2003      	movs	r0, #3
+ 80004a4:	f7ff fe52 	bl	800014c <__NVIC_SetPriorityGrouping>
+
+  /* SysTick_IRQn interrupt configuration */
+  NVIC_SetPriority(SysTick_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),15, 0));
+ 80004a8:	f7ff fe74 	bl	8000194 <__NVIC_GetPriorityGrouping>
+ 80004ac:	4603      	mov	r3, r0
+ 80004ae:	2200      	movs	r2, #0
+ 80004b0:	210f      	movs	r1, #15
+ 80004b2:	4618      	mov	r0, r3
+ 80004b4:	f7ff fea6 	bl	8000204 <NVIC_EncodePriority>
+ 80004b8:	4603      	mov	r3, r0
+ 80004ba:	4619      	mov	r1, r3
+ 80004bc:	f04f 30ff 	mov.w	r0, #4294967295
+ 80004c0:	f7ff fe76 	bl	80001b0 <__NVIC_SetPriority>
+
+  /** DISABLE: JTAG-DP Disabled and SW-DP Disabled
+  */
+  LL_GPIO_AF_DisableRemap_SWJ();
+ 80004c4:	f7ff ffd4 	bl	8000470 <LL_GPIO_AF_DisableRemap_SWJ>
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+ 80004c8:	f000 f814 	bl	80004f4 <SystemClock_Config>
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+ 80004cc:	f000 f89c 	bl	8000608 <MX_GPIO_Init>
+  MX_USART1_UART_Init();
+ 80004d0:	f000 f842 	bl	8000558 <MX_USART1_UART_Init>
+  /* USER CODE BEGIN 2 */
+
+  UART_SendString(USART1, "Hello World!\n");
+ 80004d4:	4904      	ldr	r1, [pc, #16]	@ (80004e8 <main+0x58>)
+ 80004d6:	4805      	ldr	r0, [pc, #20]	@ (80004ec <main+0x5c>)
+ 80004d8:	f000 f8ef 	bl	80006ba <UART_SendString>
+  UART_SendInt(USART1, -12345);
+ 80004dc:	4904      	ldr	r1, [pc, #16]	@ (80004f0 <main+0x60>)
+ 80004de:	4803      	ldr	r0, [pc, #12]	@ (80004ec <main+0x5c>)
+ 80004e0:	f000 f90a 	bl	80006f8 <UART_SendInt>
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+ 80004e4:	bf00      	nop
+ 80004e6:	e7fd      	b.n	80004e4 <main+0x54>
+ 80004e8:	08000f1c 	.word	0x08000f1c
+ 80004ec:	40013800 	.word	0x40013800
+ 80004f0:	ffffcfc7 	.word	0xffffcfc7
+
+080004f4 <SystemClock_Config>:
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+ 80004f4:	b580      	push	{r7, lr}
+ 80004f6:	af00      	add	r7, sp, #0
+  LL_FLASH_SetLatency(LL_FLASH_LATENCY_0);
+ 80004f8:	2000      	movs	r0, #0
+ 80004fa:	f7ff ff75 	bl	80003e8 <LL_FLASH_SetLatency>
+  while(LL_FLASH_GetLatency()!= LL_FLASH_LATENCY_0)
+ 80004fe:	bf00      	nop
+ 8000500:	f7ff ff86 	bl	8000410 <LL_FLASH_GetLatency>
+ 8000504:	4603      	mov	r3, r0
+ 8000506:	2b00      	cmp	r3, #0
+ 8000508:	d1fa      	bne.n	8000500 <SystemClock_Config+0xc>
+  {
+  }
+  LL_RCC_HSI_SetCalibTrimming(16);
+ 800050a:	2010      	movs	r0, #16
+ 800050c:	f7ff fecc 	bl	80002a8 <LL_RCC_HSI_SetCalibTrimming>
+  LL_RCC_HSI_Enable();
+ 8000510:	f7ff feaa 	bl	8000268 <LL_RCC_HSI_Enable>
+
+   /* Wait till HSI is ready */
+  while(LL_RCC_HSI_IsReady() != 1)
+ 8000514:	bf00      	nop
+ 8000516:	f7ff feb5 	bl	8000284 <LL_RCC_HSI_IsReady>
+ 800051a:	4603      	mov	r3, r0
+ 800051c:	2b01      	cmp	r3, #1
+ 800051e:	d1fa      	bne.n	8000516 <SystemClock_Config+0x22>
+  {
+
+  }
+  LL_RCC_SetAHBPrescaler(LL_RCC_SYSCLK_DIV_1);
+ 8000520:	2000      	movs	r0, #0
+ 8000522:	f7ff fef5 	bl	8000310 <LL_RCC_SetAHBPrescaler>
+  LL_RCC_SetAPB1Prescaler(LL_RCC_APB1_DIV_1);
+ 8000526:	2000      	movs	r0, #0
+ 8000528:	f7ff ff06 	bl	8000338 <LL_RCC_SetAPB1Prescaler>
+  LL_RCC_SetAPB2Prescaler(LL_RCC_APB2_DIV_1);
+ 800052c:	2000      	movs	r0, #0
+ 800052e:	f7ff ff17 	bl	8000360 <LL_RCC_SetAPB2Prescaler>
+  LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSI);
+ 8000532:	2000      	movs	r0, #0
+ 8000534:	f7ff fecc 	bl	80002d0 <LL_RCC_SetSysClkSource>
+
+   /* Wait till System clock is ready */
+  while(LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSI)
+ 8000538:	bf00      	nop
+ 800053a:	f7ff fedd 	bl	80002f8 <LL_RCC_GetSysClkSource>
+ 800053e:	4603      	mov	r3, r0
+ 8000540:	2b00      	cmp	r3, #0
+ 8000542:	d1fa      	bne.n	800053a <SystemClock_Config+0x46>
+  {
+
+  }
+  LL_Init1msTick(8000000);
+ 8000544:	4803      	ldr	r0, [pc, #12]	@ (8000554 <SystemClock_Config+0x60>)
+ 8000546:	f000 fc9d 	bl	8000e84 <LL_Init1msTick>
+  LL_SetSystemCoreClock(8000000);
+ 800054a:	4802      	ldr	r0, [pc, #8]	@ (8000554 <SystemClock_Config+0x60>)
+ 800054c:	f000 fca8 	bl	8000ea0 <LL_SetSystemCoreClock>
+}
+ 8000550:	bf00      	nop
+ 8000552:	bd80      	pop	{r7, pc}
+ 8000554:	007a1200 	.word	0x007a1200
+
+08000558 <MX_USART1_UART_Init>:
+  * @brief USART1 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_USART1_UART_Init(void)
+{
+ 8000558:	b580      	push	{r7, lr}
+ 800055a:	b08c      	sub	sp, #48	@ 0x30
+ 800055c:	af00      	add	r7, sp, #0
+
+  /* USER CODE BEGIN USART1_Init 0 */
+
+  /* USER CODE END USART1_Init 0 */
+
+  LL_USART_InitTypeDef USART_InitStruct = {0};
+ 800055e:	f107 0314 	add.w	r3, r7, #20
+ 8000562:	2200      	movs	r2, #0
+ 8000564:	601a      	str	r2, [r3, #0]
+ 8000566:	605a      	str	r2, [r3, #4]
+ 8000568:	609a      	str	r2, [r3, #8]
+ 800056a:	60da      	str	r2, [r3, #12]
+ 800056c:	611a      	str	r2, [r3, #16]
+ 800056e:	615a      	str	r2, [r3, #20]
+ 8000570:	619a      	str	r2, [r3, #24]
+
+  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 8000572:	463b      	mov	r3, r7
+ 8000574:	2200      	movs	r2, #0
+ 8000576:	601a      	str	r2, [r3, #0]
+ 8000578:	605a      	str	r2, [r3, #4]
+ 800057a:	609a      	str	r2, [r3, #8]
+ 800057c:	60da      	str	r2, [r3, #12]
+ 800057e:	611a      	str	r2, [r3, #16]
+
+  /* Peripheral clock enable */
+  LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_USART1);
+ 8000580:	f44f 4080 	mov.w	r0, #16384	@ 0x4000
+ 8000584:	f7ff ff18 	bl	80003b8 <LL_APB2_GRP1_EnableClock>
+
+  LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_GPIOA);
+ 8000588:	2004      	movs	r0, #4
+ 800058a:	f7ff ff15 	bl	80003b8 <LL_APB2_GRP1_EnableClock>
+  /**USART1 GPIO Configuration
+  PA9   ------> USART1_TX
+  PA10   ------> USART1_RX
+  */
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_9;
+ 800058e:	4b1a      	ldr	r3, [pc, #104]	@ (80005f8 <MX_USART1_UART_Init+0xa0>)
+ 8000590:	603b      	str	r3, [r7, #0]
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_ALTERNATE;
+ 8000592:	2309      	movs	r3, #9
+ 8000594:	607b      	str	r3, [r7, #4]
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_HIGH;
+ 8000596:	2303      	movs	r3, #3
+ 8000598:	60bb      	str	r3, [r7, #8]
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
+ 800059a:	2300      	movs	r3, #0
+ 800059c:	60fb      	str	r3, [r7, #12]
+  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 800059e:	463b      	mov	r3, r7
+ 80005a0:	4619      	mov	r1, r3
+ 80005a2:	4816      	ldr	r0, [pc, #88]	@ (80005fc <MX_USART1_UART_Init+0xa4>)
+ 80005a4:	f000 f9e5 	bl	8000972 <LL_GPIO_Init>
+
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_10;
+ 80005a8:	4b15      	ldr	r3, [pc, #84]	@ (8000600 <MX_USART1_UART_Init+0xa8>)
+ 80005aa:	603b      	str	r3, [r7, #0]
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_FLOATING;
+ 80005ac:	2304      	movs	r3, #4
+ 80005ae:	607b      	str	r3, [r7, #4]
+  LL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 80005b0:	463b      	mov	r3, r7
+ 80005b2:	4619      	mov	r1, r3
+ 80005b4:	4811      	ldr	r0, [pc, #68]	@ (80005fc <MX_USART1_UART_Init+0xa4>)
+ 80005b6:	f000 f9dc 	bl	8000972 <LL_GPIO_Init>
+
+  /* USER CODE BEGIN USART1_Init 1 */
+
+  /* USER CODE END USART1_Init 1 */
+  USART_InitStruct.BaudRate = 115200;
+ 80005ba:	f44f 33e1 	mov.w	r3, #115200	@ 0x1c200
+ 80005be:	617b      	str	r3, [r7, #20]
+  USART_InitStruct.DataWidth = LL_USART_DATAWIDTH_8B;
+ 80005c0:	2300      	movs	r3, #0
+ 80005c2:	61bb      	str	r3, [r7, #24]
+  USART_InitStruct.StopBits = LL_USART_STOPBITS_1;
+ 80005c4:	2300      	movs	r3, #0
+ 80005c6:	61fb      	str	r3, [r7, #28]
+  USART_InitStruct.Parity = LL_USART_PARITY_NONE;
+ 80005c8:	2300      	movs	r3, #0
+ 80005ca:	623b      	str	r3, [r7, #32]
+  USART_InitStruct.TransferDirection = LL_USART_DIRECTION_TX_RX;
+ 80005cc:	230c      	movs	r3, #12
+ 80005ce:	627b      	str	r3, [r7, #36]	@ 0x24
+  USART_InitStruct.HardwareFlowControl = LL_USART_HWCONTROL_NONE;
+ 80005d0:	2300      	movs	r3, #0
+ 80005d2:	62bb      	str	r3, [r7, #40]	@ 0x28
+  USART_InitStruct.OverSampling = LL_USART_OVERSAMPLING_16;
+ 80005d4:	2300      	movs	r3, #0
+ 80005d6:	62fb      	str	r3, [r7, #44]	@ 0x2c
+  LL_USART_Init(USART1, &USART_InitStruct);
+ 80005d8:	f107 0314 	add.w	r3, r7, #20
+ 80005dc:	4619      	mov	r1, r3
+ 80005de:	4809      	ldr	r0, [pc, #36]	@ (8000604 <MX_USART1_UART_Init+0xac>)
+ 80005e0:	f000 fbd6 	bl	8000d90 <LL_USART_Init>
+  LL_USART_ConfigAsyncMode(USART1);
+ 80005e4:	4807      	ldr	r0, [pc, #28]	@ (8000604 <MX_USART1_UART_Init+0xac>)
+ 80005e6:	f7ff ff2e 	bl	8000446 <LL_USART_ConfigAsyncMode>
+  LL_USART_Enable(USART1);
+ 80005ea:	4806      	ldr	r0, [pc, #24]	@ (8000604 <MX_USART1_UART_Init+0xac>)
+ 80005ec:	f7ff ff1c 	bl	8000428 <LL_USART_Enable>
+  /* USER CODE BEGIN USART1_Init 2 */
+
+  /* USER CODE END USART1_Init 2 */
+
+}
+ 80005f0:	bf00      	nop
+ 80005f2:	3730      	adds	r7, #48	@ 0x30
+ 80005f4:	46bd      	mov	sp, r7
+ 80005f6:	bd80      	pop	{r7, pc}
+ 80005f8:	04020002 	.word	0x04020002
+ 80005fc:	40010800 	.word	0x40010800
+ 8000600:	04040004 	.word	0x04040004
+ 8000604:	40013800 	.word	0x40013800
+
+08000608 <MX_GPIO_Init>:
+  * @brief GPIO Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_GPIO_Init(void)
+{
+ 8000608:	b580      	push	{r7, lr}
+ 800060a:	af00      	add	r7, sp, #0
+/* USER CODE BEGIN MX_GPIO_Init_1 */
+/* USER CODE END MX_GPIO_Init_1 */
+
+  /* GPIO Ports Clock Enable */
+  LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_GPIOA);
+ 800060c:	2004      	movs	r0, #4
+ 800060e:	f7ff fed3 	bl	80003b8 <LL_APB2_GRP1_EnableClock>
+
+/* USER CODE BEGIN MX_GPIO_Init_2 */
+/* USER CODE END MX_GPIO_Init_2 */
+}
+ 8000612:	bf00      	nop
+ 8000614:	bd80      	pop	{r7, pc}
+
+08000616 <NMI_Handler>:
+/******************************************************************************/
+/**
+  * @brief This function handles Non maskable interrupt.
+  */
+void NMI_Handler(void)
+{
+ 8000616:	b480      	push	{r7}
+ 8000618:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN NonMaskableInt_IRQn 0 */
+
+  /* USER CODE END NonMaskableInt_IRQn 0 */
+  /* USER CODE BEGIN NonMaskableInt_IRQn 1 */
+   while (1)
+ 800061a:	bf00      	nop
+ 800061c:	e7fd      	b.n	800061a <NMI_Handler+0x4>
+
+0800061e <HardFault_Handler>:
+
+/**
+  * @brief This function handles Hard fault interrupt.
+  */
+void HardFault_Handler(void)
+{
+ 800061e:	b480      	push	{r7}
+ 8000620:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN HardFault_IRQn 0 */
+
+  /* USER CODE END HardFault_IRQn 0 */
+  while (1)
+ 8000622:	bf00      	nop
+ 8000624:	e7fd      	b.n	8000622 <HardFault_Handler+0x4>
+
+08000626 <MemManage_Handler>:
+
+/**
+  * @brief This function handles Memory management fault.
+  */
+void MemManage_Handler(void)
+{
+ 8000626:	b480      	push	{r7}
+ 8000628:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN MemoryManagement_IRQn 0 */
+
+  /* USER CODE END MemoryManagement_IRQn 0 */
+  while (1)
+ 800062a:	bf00      	nop
+ 800062c:	e7fd      	b.n	800062a <MemManage_Handler+0x4>
+
+0800062e <BusFault_Handler>:
+
+/**
+  * @brief This function handles Prefetch fault, memory access fault.
+  */
+void BusFault_Handler(void)
+{
+ 800062e:	b480      	push	{r7}
+ 8000630:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN BusFault_IRQn 0 */
+
+  /* USER CODE END BusFault_IRQn 0 */
+  while (1)
+ 8000632:	bf00      	nop
+ 8000634:	e7fd      	b.n	8000632 <BusFault_Handler+0x4>
+
+08000636 <UsageFault_Handler>:
+
+/**
+  * @brief This function handles Undefined instruction or illegal state.
+  */
+void UsageFault_Handler(void)
+{
+ 8000636:	b480      	push	{r7}
+ 8000638:	af00      	add	r7, sp, #0
+  /* USER CODE BEGIN UsageFault_IRQn 0 */
+
+  /* USER CODE END UsageFault_IRQn 0 */
+  while (1)
+ 800063a:	bf00      	nop
+ 800063c:	e7fd      	b.n	800063a <UsageFault_Handler+0x4>
+
+0800063e <SVC_Handler>:
+
+/**
+  * @brief This function handles System service call via SWI instruction.
+  */
+void SVC_Handler(void)
+{
+ 800063e:	b480      	push	{r7}
+ 8000640:	af00      	add	r7, sp, #0
+
+  /* USER CODE END SVCall_IRQn 0 */
+  /* USER CODE BEGIN SVCall_IRQn 1 */
+
+  /* USER CODE END SVCall_IRQn 1 */
+}
+ 8000642:	bf00      	nop
+ 8000644:	46bd      	mov	sp, r7
+ 8000646:	bc80      	pop	{r7}
+ 8000648:	4770      	bx	lr
+
+0800064a <DebugMon_Handler>:
+
+/**
+  * @brief This function handles Debug monitor.
+  */
+void DebugMon_Handler(void)
+{
+ 800064a:	b480      	push	{r7}
+ 800064c:	af00      	add	r7, sp, #0
+
+  /* USER CODE END DebugMonitor_IRQn 0 */
+  /* USER CODE BEGIN DebugMonitor_IRQn 1 */
+
+  /* USER CODE END DebugMonitor_IRQn 1 */
+}
+ 800064e:	bf00      	nop
+ 8000650:	46bd      	mov	sp, r7
+ 8000652:	bc80      	pop	{r7}
+ 8000654:	4770      	bx	lr
+
+08000656 <PendSV_Handler>:
+
+/**
+  * @brief This function handles Pendable request for system service.
+  */
+void PendSV_Handler(void)
+{
+ 8000656:	b480      	push	{r7}
+ 8000658:	af00      	add	r7, sp, #0
+
+  /* USER CODE END PendSV_IRQn 0 */
+  /* USER CODE BEGIN PendSV_IRQn 1 */
+
+  /* USER CODE END PendSV_IRQn 1 */
+}
+ 800065a:	bf00      	nop
+ 800065c:	46bd      	mov	sp, r7
+ 800065e:	bc80      	pop	{r7}
+ 8000660:	4770      	bx	lr
+
+08000662 <SysTick_Handler>:
+
+/**
+  * @brief This function handles System tick timer.
+  */
+void SysTick_Handler(void)
+{
+ 8000662:	b480      	push	{r7}
+ 8000664:	af00      	add	r7, sp, #0
+  /* USER CODE END SysTick_IRQn 0 */
+
+  /* USER CODE BEGIN SysTick_IRQn 1 */
+
+  /* USER CODE END SysTick_IRQn 1 */
+}
+ 8000666:	bf00      	nop
+ 8000668:	46bd      	mov	sp, r7
+ 800066a:	bc80      	pop	{r7}
+ 800066c:	4770      	bx	lr
+
+0800066e <SystemInit>:
+  * @note   This function should be used only after reset.
+  * @param  None
+  * @retval None
+  */
+void SystemInit (void)
+{
+ 800066e:	b480      	push	{r7}
+ 8000670:	af00      	add	r7, sp, #0
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM. */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+ 8000672:	bf00      	nop
+ 8000674:	46bd      	mov	sp, r7
+ 8000676:	bc80      	pop	{r7}
+ 8000678:	4770      	bx	lr
+
+0800067a <LL_USART_IsActiveFlag_TXE>:
+  * @rmtoll SR           TXE           LL_USART_IsActiveFlag_TXE
+  * @param  USARTx USART Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t LL_USART_IsActiveFlag_TXE(const USART_TypeDef *USARTx)
+{
+ 800067a:	b480      	push	{r7}
+ 800067c:	b083      	sub	sp, #12
+ 800067e:	af00      	add	r7, sp, #0
+ 8000680:	6078      	str	r0, [r7, #4]
+  return (READ_BIT(USARTx->SR, USART_SR_TXE) == (USART_SR_TXE));
+ 8000682:	687b      	ldr	r3, [r7, #4]
+ 8000684:	681b      	ldr	r3, [r3, #0]
+ 8000686:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+ 800068a:	2b80      	cmp	r3, #128	@ 0x80
+ 800068c:	bf0c      	ite	eq
+ 800068e:	2301      	moveq	r3, #1
+ 8000690:	2300      	movne	r3, #0
+ 8000692:	b2db      	uxtb	r3, r3
+}
+ 8000694:	4618      	mov	r0, r3
+ 8000696:	370c      	adds	r7, #12
+ 8000698:	46bd      	mov	sp, r7
+ 800069a:	bc80      	pop	{r7}
+ 800069c:	4770      	bx	lr
+
+0800069e <LL_USART_TransmitData8>:
+  * @param  USARTx USART Instance
+  * @param  Value between Min_Data=0x00 and Max_Data=0xFF
+  * @retval None
+  */
+__STATIC_INLINE void LL_USART_TransmitData8(USART_TypeDef *USARTx, uint8_t Value)
+{
+ 800069e:	b480      	push	{r7}
+ 80006a0:	b083      	sub	sp, #12
+ 80006a2:	af00      	add	r7, sp, #0
+ 80006a4:	6078      	str	r0, [r7, #4]
+ 80006a6:	460b      	mov	r3, r1
+ 80006a8:	70fb      	strb	r3, [r7, #3]
+  USARTx->DR = Value;
+ 80006aa:	78fa      	ldrb	r2, [r7, #3]
+ 80006ac:	687b      	ldr	r3, [r7, #4]
+ 80006ae:	605a      	str	r2, [r3, #4]
+}
+ 80006b0:	bf00      	nop
+ 80006b2:	370c      	adds	r7, #12
+ 80006b4:	46bd      	mov	sp, r7
+ 80006b6:	bc80      	pop	{r7}
+ 80006b8:	4770      	bx	lr
+
+080006ba <UART_SendString>:
+ *      Author: Rana Samir
+ */
+#include "uart_utils.h"
+
+void UART_SendString(USART_TypeDef *USARTx, const char *str)
+{
+ 80006ba:	b580      	push	{r7, lr}
+ 80006bc:	b082      	sub	sp, #8
+ 80006be:	af00      	add	r7, sp, #0
+ 80006c0:	6078      	str	r0, [r7, #4]
+ 80006c2:	6039      	str	r1, [r7, #0]
+    while (*str)
+ 80006c4:	e00e      	b.n	80006e4 <UART_SendString+0x2a>
+    {
+        while (!LL_USART_IsActiveFlag_TXE(USARTx));
+ 80006c6:	bf00      	nop
+ 80006c8:	6878      	ldr	r0, [r7, #4]
+ 80006ca:	f7ff ffd6 	bl	800067a <LL_USART_IsActiveFlag_TXE>
+ 80006ce:	4603      	mov	r3, r0
+ 80006d0:	2b00      	cmp	r3, #0
+ 80006d2:	d0f9      	beq.n	80006c8 <UART_SendString+0xe>
+        LL_USART_TransmitData8(USARTx, *str++);
+ 80006d4:	683b      	ldr	r3, [r7, #0]
+ 80006d6:	1c5a      	adds	r2, r3, #1
+ 80006d8:	603a      	str	r2, [r7, #0]
+ 80006da:	781b      	ldrb	r3, [r3, #0]
+ 80006dc:	4619      	mov	r1, r3
+ 80006de:	6878      	ldr	r0, [r7, #4]
+ 80006e0:	f7ff ffdd 	bl	800069e <LL_USART_TransmitData8>
+    while (*str)
+ 80006e4:	683b      	ldr	r3, [r7, #0]
+ 80006e6:	781b      	ldrb	r3, [r3, #0]
+ 80006e8:	2b00      	cmp	r3, #0
+ 80006ea:	d1ec      	bne.n	80006c6 <UART_SendString+0xc>
+    }
+}
+ 80006ec:	bf00      	nop
+ 80006ee:	bf00      	nop
+ 80006f0:	3708      	adds	r7, #8
+ 80006f2:	46bd      	mov	sp, r7
+ 80006f4:	bd80      	pop	{r7, pc}
+	...
+
+080006f8 <UART_SendInt>:
+
+void UART_SendInt(USART_TypeDef *USARTx, int32_t value)
+{
+ 80006f8:	b580      	push	{r7, lr}
+ 80006fa:	b086      	sub	sp, #24
+ 80006fc:	af00      	add	r7, sp, #0
+ 80006fe:	6078      	str	r0, [r7, #4]
+ 8000700:	6039      	str	r1, [r7, #0]
+    char buffer[12];
+    int i = 0;
+ 8000702:	2300      	movs	r3, #0
+ 8000704:	617b      	str	r3, [r7, #20]
+
+    if (value == 0)
+ 8000706:	683b      	ldr	r3, [r7, #0]
+ 8000708:	2b00      	cmp	r3, #0
+ 800070a:	d104      	bne.n	8000716 <UART_SendInt+0x1e>
+    {
+        UART_SendString(USARTx, "0");
+ 800070c:	4928      	ldr	r1, [pc, #160]	@ (80007b0 <UART_SendInt+0xb8>)
+ 800070e:	6878      	ldr	r0, [r7, #4]
+ 8000710:	f7ff ffd3 	bl	80006ba <UART_SendString>
+ 8000714:	e048      	b.n	80007a8 <UART_SendInt+0xb0>
+        return;
+    }
+
+    if (value < 0)
+ 8000716:	683b      	ldr	r3, [r7, #0]
+ 8000718:	2b00      	cmp	r3, #0
+ 800071a:	da2c      	bge.n	8000776 <UART_SendInt+0x7e>
+    {
+        while (!LL_USART_IsActiveFlag_TXE(USARTx));
+ 800071c:	bf00      	nop
+ 800071e:	6878      	ldr	r0, [r7, #4]
+ 8000720:	f7ff ffab 	bl	800067a <LL_USART_IsActiveFlag_TXE>
+ 8000724:	4603      	mov	r3, r0
+ 8000726:	2b00      	cmp	r3, #0
+ 8000728:	d0f9      	beq.n	800071e <UART_SendInt+0x26>
+        LL_USART_TransmitData8(USARTx, '-');
+ 800072a:	212d      	movs	r1, #45	@ 0x2d
+ 800072c:	6878      	ldr	r0, [r7, #4]
+ 800072e:	f7ff ffb6 	bl	800069e <LL_USART_TransmitData8>
+
+        value = -value;
+ 8000732:	683b      	ldr	r3, [r7, #0]
+ 8000734:	425b      	negs	r3, r3
+ 8000736:	603b      	str	r3, [r7, #0]
+    }
+
+    while (value > 0)
+ 8000738:	e01d      	b.n	8000776 <UART_SendInt+0x7e>
+    {
+        buffer[i++] = (value % 10) + '0';
+ 800073a:	683a      	ldr	r2, [r7, #0]
+ 800073c:	4b1d      	ldr	r3, [pc, #116]	@ (80007b4 <UART_SendInt+0xbc>)
+ 800073e:	fb83 1302 	smull	r1, r3, r3, r2
+ 8000742:	1099      	asrs	r1, r3, #2
+ 8000744:	17d3      	asrs	r3, r2, #31
+ 8000746:	1ac9      	subs	r1, r1, r3
+ 8000748:	460b      	mov	r3, r1
+ 800074a:	009b      	lsls	r3, r3, #2
+ 800074c:	440b      	add	r3, r1
+ 800074e:	005b      	lsls	r3, r3, #1
+ 8000750:	1ad1      	subs	r1, r2, r3
+ 8000752:	b2ca      	uxtb	r2, r1
+ 8000754:	697b      	ldr	r3, [r7, #20]
+ 8000756:	1c59      	adds	r1, r3, #1
+ 8000758:	6179      	str	r1, [r7, #20]
+ 800075a:	3230      	adds	r2, #48	@ 0x30
+ 800075c:	b2d2      	uxtb	r2, r2
+ 800075e:	3318      	adds	r3, #24
+ 8000760:	443b      	add	r3, r7
+ 8000762:	f803 2c10 	strb.w	r2, [r3, #-16]
+        value /= 10;
+ 8000766:	683b      	ldr	r3, [r7, #0]
+ 8000768:	4a12      	ldr	r2, [pc, #72]	@ (80007b4 <UART_SendInt+0xbc>)
+ 800076a:	fb82 1203 	smull	r1, r2, r2, r3
+ 800076e:	1092      	asrs	r2, r2, #2
+ 8000770:	17db      	asrs	r3, r3, #31
+ 8000772:	1ad3      	subs	r3, r2, r3
+ 8000774:	603b      	str	r3, [r7, #0]
+    while (value > 0)
+ 8000776:	683b      	ldr	r3, [r7, #0]
+ 8000778:	2b00      	cmp	r3, #0
+ 800077a:	dcde      	bgt.n	800073a <UART_SendInt+0x42>
+    }
+
+    while (i--)
+ 800077c:	e00f      	b.n	800079e <UART_SendInt+0xa6>
+    {
+        while (!LL_USART_IsActiveFlag_TXE(USARTx));
+ 800077e:	bf00      	nop
+ 8000780:	6878      	ldr	r0, [r7, #4]
+ 8000782:	f7ff ff7a 	bl	800067a <LL_USART_IsActiveFlag_TXE>
+ 8000786:	4603      	mov	r3, r0
+ 8000788:	2b00      	cmp	r3, #0
+ 800078a:	d0f9      	beq.n	8000780 <UART_SendInt+0x88>
+        LL_USART_TransmitData8(USARTx, buffer[i]);
+ 800078c:	f107 0208 	add.w	r2, r7, #8
+ 8000790:	697b      	ldr	r3, [r7, #20]
+ 8000792:	4413      	add	r3, r2
+ 8000794:	781b      	ldrb	r3, [r3, #0]
+ 8000796:	4619      	mov	r1, r3
+ 8000798:	6878      	ldr	r0, [r7, #4]
+ 800079a:	f7ff ff80 	bl	800069e <LL_USART_TransmitData8>
+    while (i--)
+ 800079e:	697b      	ldr	r3, [r7, #20]
+ 80007a0:	1e5a      	subs	r2, r3, #1
+ 80007a2:	617a      	str	r2, [r7, #20]
+ 80007a4:	2b00      	cmp	r3, #0
+ 80007a6:	d1ea      	bne.n	800077e <UART_SendInt+0x86>
+    }
+}
+ 80007a8:	3718      	adds	r7, #24
+ 80007aa:	46bd      	mov	sp, r7
+ 80007ac:	bd80      	pop	{r7, pc}
+ 80007ae:	bf00      	nop
+ 80007b0:	08000f2c 	.word	0x08000f2c
+ 80007b4:	66666667 	.word	0x66666667
+
+080007b8 <Reset_Handler>:
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+
+/* Call the clock system initialization function.*/
+    bl  SystemInit
+ 80007b8:	f7ff ff59 	bl	800066e <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80007bc:	480b      	ldr	r0, [pc, #44]	@ (80007ec <LoopFillZerobss+0xe>)
+  ldr r1, =_edata
+ 80007be:	490c      	ldr	r1, [pc, #48]	@ (80007f0 <LoopFillZerobss+0x12>)
+  ldr r2, =_sidata
+ 80007c0:	4a0c      	ldr	r2, [pc, #48]	@ (80007f4 <LoopFillZerobss+0x16>)
+  movs r3, #0
+ 80007c2:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80007c4:	e002      	b.n	80007cc <LoopCopyDataInit>
+
+080007c6 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80007c6:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80007c8:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80007ca:	3304      	adds	r3, #4
+
+080007cc <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80007cc:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80007ce:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80007d0:	d3f9      	bcc.n	80007c6 <CopyDataInit>
+  
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80007d2:	4a09      	ldr	r2, [pc, #36]	@ (80007f8 <LoopFillZerobss+0x1a>)
+  ldr r4, =_ebss
+ 80007d4:	4c09      	ldr	r4, [pc, #36]	@ (80007fc <LoopFillZerobss+0x1e>)
+  movs r3, #0
+ 80007d6:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80007d8:	e001      	b.n	80007de <LoopFillZerobss>
+
+080007da <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80007da:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80007dc:	3204      	adds	r2, #4
+
+080007de <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80007de:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 80007e0:	d3fb      	bcc.n	80007da <FillZerobss>
+
+/* Call static constructors */
+    bl __libc_init_array
+ 80007e2:	f000 fb6b 	bl	8000ebc <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 80007e6:	f7ff fe53 	bl	8000490 <main>
+  bx lr
+ 80007ea:	4770      	bx	lr
+  ldr r0, =_sdata
+ 80007ec:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 80007f0:	20000004 	.word	0x20000004
+  ldr r2, =_sidata
+ 80007f4:	08000f50 	.word	0x08000f50
+  ldr r2, =_sbss
+ 80007f8:	20000004 	.word	0x20000004
+  ldr r4, =_ebss
+ 80007fc:	20000020 	.word	0x20000020
+
+08000800 <ADC1_2_IRQHandler>:
+ * @retval : None
+*/
+    .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000800:	e7fe      	b.n	8000800 <ADC1_2_IRQHandler>
+
+08000802 <LL_GPIO_SetPinMode>:
+{
+ 8000802:	b490      	push	{r4, r7}
+ 8000804:	b088      	sub	sp, #32
+ 8000806:	af00      	add	r7, sp, #0
+ 8000808:	60f8      	str	r0, [r7, #12]
+ 800080a:	60b9      	str	r1, [r7, #8]
+ 800080c:	607a      	str	r2, [r7, #4]
+  register uint32_t *pReg = (uint32_t *)((uint32_t)((uint32_t)(&GPIOx->CRL) + (Pin >> 24)));
+ 800080e:	68fb      	ldr	r3, [r7, #12]
+ 8000810:	461a      	mov	r2, r3
+ 8000812:	68bb      	ldr	r3, [r7, #8]
+ 8000814:	0e1b      	lsrs	r3, r3, #24
+ 8000816:	4413      	add	r3, r2
+ 8000818:	461c      	mov	r4, r3
+  MODIFY_REG(*pReg, ((GPIO_CRL_CNF0 | GPIO_CRL_MODE0) << (POSITION_VAL(Pin) * 4U)), (Mode << (POSITION_VAL(Pin) * 4U)));
+ 800081a:	6822      	ldr	r2, [r4, #0]
+ 800081c:	68bb      	ldr	r3, [r7, #8]
+ 800081e:	617b      	str	r3, [r7, #20]
+  uint32_t result;
+
+#if ((defined (__ARM_ARCH_7M__      ) && (__ARM_ARCH_7M__      == 1)) || \
+     (defined (__ARM_ARCH_7EM__     ) && (__ARM_ARCH_7EM__     == 1)) || \
+     (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1))    )
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 8000820:	697b      	ldr	r3, [r7, #20]
+ 8000822:	fa93 f3a3 	rbit	r3, r3
+ 8000826:	613b      	str	r3, [r7, #16]
+    result |= value & 1U;
+    s--;
+  }
+  result <<= s;                        /* shift when v's highest bits are zero */
+#endif
+  return result;
+ 8000828:	693b      	ldr	r3, [r7, #16]
+ 800082a:	fab3 f383 	clz	r3, r3
+ 800082e:	b2db      	uxtb	r3, r3
+ 8000830:	009b      	lsls	r3, r3, #2
+ 8000832:	210f      	movs	r1, #15
+ 8000834:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000838:	43db      	mvns	r3, r3
+ 800083a:	401a      	ands	r2, r3
+ 800083c:	68bb      	ldr	r3, [r7, #8]
+ 800083e:	61fb      	str	r3, [r7, #28]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 8000840:	69fb      	ldr	r3, [r7, #28]
+ 8000842:	fa93 f3a3 	rbit	r3, r3
+ 8000846:	61bb      	str	r3, [r7, #24]
+  return result;
+ 8000848:	69bb      	ldr	r3, [r7, #24]
+ 800084a:	fab3 f383 	clz	r3, r3
+ 800084e:	b2db      	uxtb	r3, r3
+ 8000850:	009b      	lsls	r3, r3, #2
+ 8000852:	6879      	ldr	r1, [r7, #4]
+ 8000854:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000858:	4313      	orrs	r3, r2
+ 800085a:	6023      	str	r3, [r4, #0]
+}
+ 800085c:	bf00      	nop
+ 800085e:	3720      	adds	r7, #32
+ 8000860:	46bd      	mov	sp, r7
+ 8000862:	bc90      	pop	{r4, r7}
+ 8000864:	4770      	bx	lr
+
+08000866 <LL_GPIO_SetPinSpeed>:
+{
+ 8000866:	b490      	push	{r4, r7}
+ 8000868:	b088      	sub	sp, #32
+ 800086a:	af00      	add	r7, sp, #0
+ 800086c:	60f8      	str	r0, [r7, #12]
+ 800086e:	60b9      	str	r1, [r7, #8]
+ 8000870:	607a      	str	r2, [r7, #4]
+  register uint32_t *pReg = (uint32_t *)((uint32_t)((uint32_t)(&GPIOx->CRL) + (Pin >> 24)));
+ 8000872:	68fb      	ldr	r3, [r7, #12]
+ 8000874:	461a      	mov	r2, r3
+ 8000876:	68bb      	ldr	r3, [r7, #8]
+ 8000878:	0e1b      	lsrs	r3, r3, #24
+ 800087a:	4413      	add	r3, r2
+ 800087c:	461c      	mov	r4, r3
+  MODIFY_REG(*pReg, (GPIO_CRL_MODE0 << (POSITION_VAL(Pin) * 4U)),
+ 800087e:	6822      	ldr	r2, [r4, #0]
+ 8000880:	68bb      	ldr	r3, [r7, #8]
+ 8000882:	617b      	str	r3, [r7, #20]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 8000884:	697b      	ldr	r3, [r7, #20]
+ 8000886:	fa93 f3a3 	rbit	r3, r3
+ 800088a:	613b      	str	r3, [r7, #16]
+  return result;
+ 800088c:	693b      	ldr	r3, [r7, #16]
+ 800088e:	fab3 f383 	clz	r3, r3
+ 8000892:	b2db      	uxtb	r3, r3
+ 8000894:	009b      	lsls	r3, r3, #2
+ 8000896:	2103      	movs	r1, #3
+ 8000898:	fa01 f303 	lsl.w	r3, r1, r3
+ 800089c:	43db      	mvns	r3, r3
+ 800089e:	401a      	ands	r2, r3
+ 80008a0:	68bb      	ldr	r3, [r7, #8]
+ 80008a2:	61fb      	str	r3, [r7, #28]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 80008a4:	69fb      	ldr	r3, [r7, #28]
+ 80008a6:	fa93 f3a3 	rbit	r3, r3
+ 80008aa:	61bb      	str	r3, [r7, #24]
+  return result;
+ 80008ac:	69bb      	ldr	r3, [r7, #24]
+ 80008ae:	fab3 f383 	clz	r3, r3
+ 80008b2:	b2db      	uxtb	r3, r3
+ 80008b4:	009b      	lsls	r3, r3, #2
+ 80008b6:	6879      	ldr	r1, [r7, #4]
+ 80008b8:	fa01 f303 	lsl.w	r3, r1, r3
+ 80008bc:	4313      	orrs	r3, r2
+ 80008be:	6023      	str	r3, [r4, #0]
+}
+ 80008c0:	bf00      	nop
+ 80008c2:	3720      	adds	r7, #32
+ 80008c4:	46bd      	mov	sp, r7
+ 80008c6:	bc90      	pop	{r4, r7}
+ 80008c8:	4770      	bx	lr
+
+080008ca <LL_GPIO_SetPinOutputType>:
+{
+ 80008ca:	b490      	push	{r4, r7}
+ 80008cc:	b088      	sub	sp, #32
+ 80008ce:	af00      	add	r7, sp, #0
+ 80008d0:	60f8      	str	r0, [r7, #12]
+ 80008d2:	60b9      	str	r1, [r7, #8]
+ 80008d4:	607a      	str	r2, [r7, #4]
+  register uint32_t *pReg = (uint32_t *)((uint32_t)((uint32_t)(&GPIOx->CRL) + (Pin >> 24)));
+ 80008d6:	68fb      	ldr	r3, [r7, #12]
+ 80008d8:	461a      	mov	r2, r3
+ 80008da:	68bb      	ldr	r3, [r7, #8]
+ 80008dc:	0e1b      	lsrs	r3, r3, #24
+ 80008de:	4413      	add	r3, r2
+ 80008e0:	461c      	mov	r4, r3
+  MODIFY_REG(*pReg, (GPIO_CRL_CNF0_0 << (POSITION_VAL(Pin) * 4U)),
+ 80008e2:	6822      	ldr	r2, [r4, #0]
+ 80008e4:	68bb      	ldr	r3, [r7, #8]
+ 80008e6:	617b      	str	r3, [r7, #20]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 80008e8:	697b      	ldr	r3, [r7, #20]
+ 80008ea:	fa93 f3a3 	rbit	r3, r3
+ 80008ee:	613b      	str	r3, [r7, #16]
+  return result;
+ 80008f0:	693b      	ldr	r3, [r7, #16]
+ 80008f2:	fab3 f383 	clz	r3, r3
+ 80008f6:	b2db      	uxtb	r3, r3
+ 80008f8:	009b      	lsls	r3, r3, #2
+ 80008fa:	2104      	movs	r1, #4
+ 80008fc:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000900:	43db      	mvns	r3, r3
+ 8000902:	401a      	ands	r2, r3
+ 8000904:	68bb      	ldr	r3, [r7, #8]
+ 8000906:	61fb      	str	r3, [r7, #28]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 8000908:	69fb      	ldr	r3, [r7, #28]
+ 800090a:	fa93 f3a3 	rbit	r3, r3
+ 800090e:	61bb      	str	r3, [r7, #24]
+  return result;
+ 8000910:	69bb      	ldr	r3, [r7, #24]
+ 8000912:	fab3 f383 	clz	r3, r3
+ 8000916:	b2db      	uxtb	r3, r3
+ 8000918:	009b      	lsls	r3, r3, #2
+ 800091a:	6879      	ldr	r1, [r7, #4]
+ 800091c:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000920:	4313      	orrs	r3, r2
+ 8000922:	6023      	str	r3, [r4, #0]
+}
+ 8000924:	bf00      	nop
+ 8000926:	3720      	adds	r7, #32
+ 8000928:	46bd      	mov	sp, r7
+ 800092a:	bc90      	pop	{r4, r7}
+ 800092c:	4770      	bx	lr
+
+0800092e <LL_GPIO_SetPinPull>:
+{
+ 800092e:	b480      	push	{r7}
+ 8000930:	b087      	sub	sp, #28
+ 8000932:	af00      	add	r7, sp, #0
+ 8000934:	60f8      	str	r0, [r7, #12]
+ 8000936:	60b9      	str	r1, [r7, #8]
+ 8000938:	607a      	str	r2, [r7, #4]
+  MODIFY_REG(GPIOx->ODR, (Pin >> GPIO_PIN_MASK_POS), Pull << (POSITION_VAL(Pin >> GPIO_PIN_MASK_POS)));
+ 800093a:	68fb      	ldr	r3, [r7, #12]
+ 800093c:	68da      	ldr	r2, [r3, #12]
+ 800093e:	68bb      	ldr	r3, [r7, #8]
+ 8000940:	0a1b      	lsrs	r3, r3, #8
+ 8000942:	43db      	mvns	r3, r3
+ 8000944:	401a      	ands	r2, r3
+ 8000946:	68bb      	ldr	r3, [r7, #8]
+ 8000948:	0a1b      	lsrs	r3, r3, #8
+ 800094a:	617b      	str	r3, [r7, #20]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 800094c:	697b      	ldr	r3, [r7, #20]
+ 800094e:	fa93 f3a3 	rbit	r3, r3
+ 8000952:	613b      	str	r3, [r7, #16]
+  return result;
+ 8000954:	693b      	ldr	r3, [r7, #16]
+ 8000956:	fab3 f383 	clz	r3, r3
+ 800095a:	b2db      	uxtb	r3, r3
+ 800095c:	4619      	mov	r1, r3
+ 800095e:	687b      	ldr	r3, [r7, #4]
+ 8000960:	408b      	lsls	r3, r1
+ 8000962:	431a      	orrs	r2, r3
+ 8000964:	68fb      	ldr	r3, [r7, #12]
+ 8000966:	60da      	str	r2, [r3, #12]
+}
+ 8000968:	bf00      	nop
+ 800096a:	371c      	adds	r7, #28
+ 800096c:	46bd      	mov	sp, r7
+ 800096e:	bc80      	pop	{r7}
+ 8000970:	4770      	bx	lr
+
+08000972 <LL_GPIO_Init>:
+  * @retval An ErrorStatus enumeration value:
+  *          - SUCCESS: GPIO registers are initialized according to GPIO_InitStruct content
+  *          - ERROR:   Not applicable
+  */
+ErrorStatus LL_GPIO_Init(GPIO_TypeDef *GPIOx, LL_GPIO_InitTypeDef *GPIO_InitStruct)
+{
+ 8000972:	b580      	push	{r7, lr}
+ 8000974:	b088      	sub	sp, #32
+ 8000976:	af00      	add	r7, sp, #0
+ 8000978:	6078      	str	r0, [r7, #4]
+ 800097a:	6039      	str	r1, [r7, #0]
+  assert_param(IS_LL_GPIO_PIN(GPIO_InitStruct->Pin));
+
+  /* ------------------------- Configure the port pins ---------------- */
+  /* Initialize  pinpos on first pin set */
+
+  pinmask = ((GPIO_InitStruct->Pin) << GPIO_PIN_MASK_POS) >> GPIO_PIN_NB;
+ 800097c:	683b      	ldr	r3, [r7, #0]
+ 800097e:	681b      	ldr	r3, [r3, #0]
+ 8000980:	021b      	lsls	r3, r3, #8
+ 8000982:	0c1b      	lsrs	r3, r3, #16
+ 8000984:	617b      	str	r3, [r7, #20]
+ 8000986:	697b      	ldr	r3, [r7, #20]
+ 8000988:	613b      	str	r3, [r7, #16]
+   __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+ 800098a:	693b      	ldr	r3, [r7, #16]
+ 800098c:	fa93 f3a3 	rbit	r3, r3
+ 8000990:	60fb      	str	r3, [r7, #12]
+  return result;
+ 8000992:	68fb      	ldr	r3, [r7, #12]
+  pinpos = POSITION_VAL(pinmask);
+ 8000994:	fab3 f383 	clz	r3, r3
+ 8000998:	b2db      	uxtb	r3, r3
+ 800099a:	61fb      	str	r3, [r7, #28]
+
+  /* Configure the port pins */
+  while ((pinmask  >> pinpos) != 0u)
+ 800099c:	e044      	b.n	8000a28 <LL_GPIO_Init+0xb6>
+  {
+    /* skip if bit is not set */
+    if ((pinmask & (1u << pinpos)) != 0u)
+ 800099e:	2201      	movs	r2, #1
+ 80009a0:	69fb      	ldr	r3, [r7, #28]
+ 80009a2:	409a      	lsls	r2, r3
+ 80009a4:	697b      	ldr	r3, [r7, #20]
+ 80009a6:	4013      	ands	r3, r2
+ 80009a8:	2b00      	cmp	r3, #0
+ 80009aa:	d03a      	beq.n	8000a22 <LL_GPIO_Init+0xb0>
+    {
+      /* Get current io position */
+      if (pinpos < GPIO_PIN_MASK_POS)
+ 80009ac:	69fb      	ldr	r3, [r7, #28]
+ 80009ae:	2b07      	cmp	r3, #7
+ 80009b0:	d806      	bhi.n	80009c0 <LL_GPIO_Init+0x4e>
+      {
+        currentpin = (0x00000101uL << pinpos);
+ 80009b2:	f240 1201 	movw	r2, #257	@ 0x101
+ 80009b6:	69fb      	ldr	r3, [r7, #28]
+ 80009b8:	fa02 f303 	lsl.w	r3, r2, r3
+ 80009bc:	61bb      	str	r3, [r7, #24]
+ 80009be:	e008      	b.n	80009d2 <LL_GPIO_Init+0x60>
+      }
+      else
+      {
+        currentpin = ((0x00010001u << (pinpos - GPIO_PIN_MASK_POS)) | 0x04000000u);
+ 80009c0:	69fb      	ldr	r3, [r7, #28]
+ 80009c2:	3b08      	subs	r3, #8
+ 80009c4:	f04f 1201 	mov.w	r2, #65537	@ 0x10001
+ 80009c8:	fa02 f303 	lsl.w	r3, r2, r3
+ 80009cc:	f043 6380 	orr.w	r3, r3, #67108864	@ 0x4000000
+ 80009d0:	61bb      	str	r3, [r7, #24]
+      }
+
+      if (GPIO_InitStruct->Mode == LL_GPIO_MODE_INPUT)
+ 80009d2:	683b      	ldr	r3, [r7, #0]
+ 80009d4:	685b      	ldr	r3, [r3, #4]
+ 80009d6:	2b08      	cmp	r3, #8
+ 80009d8:	d106      	bne.n	80009e8 <LL_GPIO_Init+0x76>
+      {
+        /* Check The Pull parameter */
+        assert_param(IS_LL_GPIO_PULL(GPIO_InitStruct->Pull));
+
+        /* Pull-up Pull-down resistor configuration*/
+        LL_GPIO_SetPinPull(GPIOx, currentpin, GPIO_InitStruct->Pull);
+ 80009da:	683b      	ldr	r3, [r7, #0]
+ 80009dc:	691b      	ldr	r3, [r3, #16]
+ 80009de:	461a      	mov	r2, r3
+ 80009e0:	69b9      	ldr	r1, [r7, #24]
+ 80009e2:	6878      	ldr	r0, [r7, #4]
+ 80009e4:	f7ff ffa3 	bl	800092e <LL_GPIO_SetPinPull>
+      
+      /* Check Pin Mode parameters */
+      assert_param(IS_LL_GPIO_MODE(GPIO_InitStruct->Mode));
+      
+      /* Pin Mode configuration */
+      LL_GPIO_SetPinMode(GPIOx, currentpin, GPIO_InitStruct->Mode);
+ 80009e8:	683b      	ldr	r3, [r7, #0]
+ 80009ea:	685b      	ldr	r3, [r3, #4]
+ 80009ec:	461a      	mov	r2, r3
+ 80009ee:	69b9      	ldr	r1, [r7, #24]
+ 80009f0:	6878      	ldr	r0, [r7, #4]
+ 80009f2:	f7ff ff06 	bl	8000802 <LL_GPIO_SetPinMode>
+
+      if ((GPIO_InitStruct->Mode == LL_GPIO_MODE_OUTPUT) || (GPIO_InitStruct->Mode == LL_GPIO_MODE_ALTERNATE))
+ 80009f6:	683b      	ldr	r3, [r7, #0]
+ 80009f8:	685b      	ldr	r3, [r3, #4]
+ 80009fa:	2b01      	cmp	r3, #1
+ 80009fc:	d003      	beq.n	8000a06 <LL_GPIO_Init+0x94>
+ 80009fe:	683b      	ldr	r3, [r7, #0]
+ 8000a00:	685b      	ldr	r3, [r3, #4]
+ 8000a02:	2b09      	cmp	r3, #9
+ 8000a04:	d10d      	bne.n	8000a22 <LL_GPIO_Init+0xb0>
+        /* Check speed and Output mode parameters */
+        assert_param(IS_LL_GPIO_SPEED(GPIO_InitStruct->Speed));
+        assert_param(IS_LL_GPIO_OUTPUT_TYPE(GPIO_InitStruct->OutputType));
+
+        /* Speed mode configuration */
+        LL_GPIO_SetPinSpeed(GPIOx, currentpin, GPIO_InitStruct->Speed);
+ 8000a06:	683b      	ldr	r3, [r7, #0]
+ 8000a08:	689b      	ldr	r3, [r3, #8]
+ 8000a0a:	461a      	mov	r2, r3
+ 8000a0c:	69b9      	ldr	r1, [r7, #24]
+ 8000a0e:	6878      	ldr	r0, [r7, #4]
+ 8000a10:	f7ff ff29 	bl	8000866 <LL_GPIO_SetPinSpeed>
+
+        /* Output mode configuration*/
+        LL_GPIO_SetPinOutputType(GPIOx, currentpin, GPIO_InitStruct->OutputType);
+ 8000a14:	683b      	ldr	r3, [r7, #0]
+ 8000a16:	68db      	ldr	r3, [r3, #12]
+ 8000a18:	461a      	mov	r2, r3
+ 8000a1a:	69b9      	ldr	r1, [r7, #24]
+ 8000a1c:	6878      	ldr	r0, [r7, #4]
+ 8000a1e:	f7ff ff54 	bl	80008ca <LL_GPIO_SetPinOutputType>
+      }
+    }
+    pinpos++;
+ 8000a22:	69fb      	ldr	r3, [r7, #28]
+ 8000a24:	3301      	adds	r3, #1
+ 8000a26:	61fb      	str	r3, [r7, #28]
+  while ((pinmask  >> pinpos) != 0u)
+ 8000a28:	697a      	ldr	r2, [r7, #20]
+ 8000a2a:	69fb      	ldr	r3, [r7, #28]
+ 8000a2c:	fa22 f303 	lsr.w	r3, r2, r3
+ 8000a30:	2b00      	cmp	r3, #0
+ 8000a32:	d1b4      	bne.n	800099e <LL_GPIO_Init+0x2c>
+  }
+  return (SUCCESS);
+ 8000a34:	2300      	movs	r3, #0
+}
+ 8000a36:	4618      	mov	r0, r3
+ 8000a38:	3720      	adds	r7, #32
+ 8000a3a:	46bd      	mov	sp, r7
+ 8000a3c:	bd80      	pop	{r7, pc}
+	...
+
+08000a40 <LL_RCC_GetSysClkSource>:
+{
+ 8000a40:	b480      	push	{r7}
+ 8000a42:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_SWS));
+ 8000a44:	4b03      	ldr	r3, [pc, #12]	@ (8000a54 <LL_RCC_GetSysClkSource+0x14>)
+ 8000a46:	685b      	ldr	r3, [r3, #4]
+ 8000a48:	f003 030c 	and.w	r3, r3, #12
+}
+ 8000a4c:	4618      	mov	r0, r3
+ 8000a4e:	46bd      	mov	sp, r7
+ 8000a50:	bc80      	pop	{r7}
+ 8000a52:	4770      	bx	lr
+ 8000a54:	40021000 	.word	0x40021000
+
+08000a58 <LL_RCC_GetAHBPrescaler>:
+  *         @arg @ref LL_RCC_SYSCLK_DIV_128
+  *         @arg @ref LL_RCC_SYSCLK_DIV_256
+  *         @arg @ref LL_RCC_SYSCLK_DIV_512
+  */
+__STATIC_INLINE uint32_t LL_RCC_GetAHBPrescaler(void)
+{
+ 8000a58:	b480      	push	{r7}
+ 8000a5a:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_HPRE));
+ 8000a5c:	4b03      	ldr	r3, [pc, #12]	@ (8000a6c <LL_RCC_GetAHBPrescaler+0x14>)
+ 8000a5e:	685b      	ldr	r3, [r3, #4]
+ 8000a60:	f003 03f0 	and.w	r3, r3, #240	@ 0xf0
+}
+ 8000a64:	4618      	mov	r0, r3
+ 8000a66:	46bd      	mov	sp, r7
+ 8000a68:	bc80      	pop	{r7}
+ 8000a6a:	4770      	bx	lr
+ 8000a6c:	40021000 	.word	0x40021000
+
+08000a70 <LL_RCC_GetAPB1Prescaler>:
+  *         @arg @ref LL_RCC_APB1_DIV_4
+  *         @arg @ref LL_RCC_APB1_DIV_8
+  *         @arg @ref LL_RCC_APB1_DIV_16
+  */
+__STATIC_INLINE uint32_t LL_RCC_GetAPB1Prescaler(void)
+{
+ 8000a70:	b480      	push	{r7}
+ 8000a72:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_PPRE1));
+ 8000a74:	4b03      	ldr	r3, [pc, #12]	@ (8000a84 <LL_RCC_GetAPB1Prescaler+0x14>)
+ 8000a76:	685b      	ldr	r3, [r3, #4]
+ 8000a78:	f403 63e0 	and.w	r3, r3, #1792	@ 0x700
+}
+ 8000a7c:	4618      	mov	r0, r3
+ 8000a7e:	46bd      	mov	sp, r7
+ 8000a80:	bc80      	pop	{r7}
+ 8000a82:	4770      	bx	lr
+ 8000a84:	40021000 	.word	0x40021000
+
+08000a88 <LL_RCC_GetAPB2Prescaler>:
+  *         @arg @ref LL_RCC_APB2_DIV_4
+  *         @arg @ref LL_RCC_APB2_DIV_8
+  *         @arg @ref LL_RCC_APB2_DIV_16
+  */
+__STATIC_INLINE uint32_t LL_RCC_GetAPB2Prescaler(void)
+{
+ 8000a88:	b480      	push	{r7}
+ 8000a8a:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_PPRE2));
+ 8000a8c:	4b03      	ldr	r3, [pc, #12]	@ (8000a9c <LL_RCC_GetAPB2Prescaler+0x14>)
+ 8000a8e:	685b      	ldr	r3, [r3, #4]
+ 8000a90:	f403 5360 	and.w	r3, r3, #14336	@ 0x3800
+}
+ 8000a94:	4618      	mov	r0, r3
+ 8000a96:	46bd      	mov	sp, r7
+ 8000a98:	bc80      	pop	{r7}
+ 8000a9a:	4770      	bx	lr
+ 8000a9c:	40021000 	.word	0x40021000
+
+08000aa0 <LL_RCC_PLL_GetMainSource>:
+  *         @arg @ref LL_RCC_PLLSOURCE_PLL2 (*)
+  *
+  *         (*) value not defined in all devices
+  */
+__STATIC_INLINE uint32_t LL_RCC_PLL_GetMainSource(void)
+{
+ 8000aa0:	b480      	push	{r7}
+ 8000aa2:	af00      	add	r7, sp, #0
+#if defined(RCC_CFGR2_PREDIV1SRC)
+  uint32_t pllsrc = READ_BIT(RCC->CFGR, RCC_CFGR_PLLSRC);
+  uint32_t predivsrc = (uint32_t)(READ_BIT(RCC->CFGR2, RCC_CFGR2_PREDIV1SRC) << 4U);
+  return (uint32_t)(pllsrc | predivsrc);
+#else
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_PLLSRC));
+ 8000aa4:	4b03      	ldr	r3, [pc, #12]	@ (8000ab4 <LL_RCC_PLL_GetMainSource+0x14>)
+ 8000aa6:	685b      	ldr	r3, [r3, #4]
+ 8000aa8:	f403 3380 	and.w	r3, r3, #65536	@ 0x10000
+#endif /*RCC_CFGR2_PREDIV1SRC*/
+}
+ 8000aac:	4618      	mov	r0, r3
+ 8000aae:	46bd      	mov	sp, r7
+ 8000ab0:	bc80      	pop	{r7}
+ 8000ab2:	4770      	bx	lr
+ 8000ab4:	40021000 	.word	0x40021000
+
+08000ab8 <LL_RCC_PLL_GetMultiplicator>:
+  *         @arg @ref LL_RCC_PLL_MUL_16 (*)
+  *
+  *         (*) value not defined in all devices
+  */
+__STATIC_INLINE uint32_t LL_RCC_PLL_GetMultiplicator(void)
+{
+ 8000ab8:	b480      	push	{r7}
+ 8000aba:	af00      	add	r7, sp, #0
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_PLLMULL));
+ 8000abc:	4b03      	ldr	r3, [pc, #12]	@ (8000acc <LL_RCC_PLL_GetMultiplicator+0x14>)
+ 8000abe:	685b      	ldr	r3, [r3, #4]
+ 8000ac0:	f403 1370 	and.w	r3, r3, #3932160	@ 0x3c0000
+}
+ 8000ac4:	4618      	mov	r0, r3
+ 8000ac6:	46bd      	mov	sp, r7
+ 8000ac8:	bc80      	pop	{r7}
+ 8000aca:	4770      	bx	lr
+ 8000acc:	40021000 	.word	0x40021000
+
+08000ad0 <LL_RCC_PLL_GetPrediv>:
+  *         @arg @ref LL_RCC_PREDIV_DIV_16 (*)
+  *
+  *         (*) value not defined in all devices
+  */
+__STATIC_INLINE uint32_t LL_RCC_PLL_GetPrediv(void)
+{
+ 8000ad0:	b480      	push	{r7}
+ 8000ad2:	af00      	add	r7, sp, #0
+#if defined(RCC_CFGR2_PREDIV1)
+  return (uint32_t)(READ_BIT(RCC->CFGR2, RCC_CFGR2_PREDIV1));
+#else
+  return (uint32_t)(READ_BIT(RCC->CFGR, RCC_CFGR_PLLXTPRE) >> RCC_CFGR_PLLXTPRE_Pos);
+ 8000ad4:	4b04      	ldr	r3, [pc, #16]	@ (8000ae8 <LL_RCC_PLL_GetPrediv+0x18>)
+ 8000ad6:	685b      	ldr	r3, [r3, #4]
+ 8000ad8:	0c5b      	lsrs	r3, r3, #17
+ 8000ada:	f003 0301 	and.w	r3, r3, #1
+#endif /*RCC_CFGR2_PREDIV1*/
+}
+ 8000ade:	4618      	mov	r0, r3
+ 8000ae0:	46bd      	mov	sp, r7
+ 8000ae2:	bc80      	pop	{r7}
+ 8000ae4:	4770      	bx	lr
+ 8000ae6:	bf00      	nop
+ 8000ae8:	40021000 	.word	0x40021000
+
+08000aec <LL_RCC_GetSystemClocksFreq>:
+  *         configuration based on this function will be incorrect.
+  * @param  RCC_Clocks pointer to a @ref LL_RCC_ClocksTypeDef structure which will hold the clocks frequencies
+  * @retval None
+  */
+void LL_RCC_GetSystemClocksFreq(LL_RCC_ClocksTypeDef *RCC_Clocks)
+{
+ 8000aec:	b580      	push	{r7, lr}
+ 8000aee:	b082      	sub	sp, #8
+ 8000af0:	af00      	add	r7, sp, #0
+ 8000af2:	6078      	str	r0, [r7, #4]
+  /* Get SYSCLK frequency */
+  RCC_Clocks->SYSCLK_Frequency = RCC_GetSystemClockFreq();
+ 8000af4:	f000 f820 	bl	8000b38 <RCC_GetSystemClockFreq>
+ 8000af8:	4602      	mov	r2, r0
+ 8000afa:	687b      	ldr	r3, [r7, #4]
+ 8000afc:	601a      	str	r2, [r3, #0]
+
+  /* HCLK clock frequency */
+  RCC_Clocks->HCLK_Frequency   = RCC_GetHCLKClockFreq(RCC_Clocks->SYSCLK_Frequency);
+ 8000afe:	687b      	ldr	r3, [r7, #4]
+ 8000b00:	681b      	ldr	r3, [r3, #0]
+ 8000b02:	4618      	mov	r0, r3
+ 8000b04:	f000 f83e 	bl	8000b84 <RCC_GetHCLKClockFreq>
+ 8000b08:	4602      	mov	r2, r0
+ 8000b0a:	687b      	ldr	r3, [r7, #4]
+ 8000b0c:	605a      	str	r2, [r3, #4]
+
+  /* PCLK1 clock frequency */
+  RCC_Clocks->PCLK1_Frequency  = RCC_GetPCLK1ClockFreq(RCC_Clocks->HCLK_Frequency);
+ 8000b0e:	687b      	ldr	r3, [r7, #4]
+ 8000b10:	685b      	ldr	r3, [r3, #4]
+ 8000b12:	4618      	mov	r0, r3
+ 8000b14:	f000 f84c 	bl	8000bb0 <RCC_GetPCLK1ClockFreq>
+ 8000b18:	4602      	mov	r2, r0
+ 8000b1a:	687b      	ldr	r3, [r7, #4]
+ 8000b1c:	609a      	str	r2, [r3, #8]
+
+  /* PCLK2 clock frequency */
+  RCC_Clocks->PCLK2_Frequency  = RCC_GetPCLK2ClockFreq(RCC_Clocks->HCLK_Frequency);
+ 8000b1e:	687b      	ldr	r3, [r7, #4]
+ 8000b20:	685b      	ldr	r3, [r3, #4]
+ 8000b22:	4618      	mov	r0, r3
+ 8000b24:	f000 f858 	bl	8000bd8 <RCC_GetPCLK2ClockFreq>
+ 8000b28:	4602      	mov	r2, r0
+ 8000b2a:	687b      	ldr	r3, [r7, #4]
+ 8000b2c:	60da      	str	r2, [r3, #12]
+}
+ 8000b2e:	bf00      	nop
+ 8000b30:	3708      	adds	r7, #8
+ 8000b32:	46bd      	mov	sp, r7
+ 8000b34:	bd80      	pop	{r7, pc}
+	...
+
+08000b38 <RCC_GetSystemClockFreq>:
+/**
+  * @brief  Return SYSTEM clock frequency
+  * @retval SYSTEM clock frequency (in Hz)
+  */
+uint32_t RCC_GetSystemClockFreq(void)
+{
+ 8000b38:	b580      	push	{r7, lr}
+ 8000b3a:	b082      	sub	sp, #8
+ 8000b3c:	af00      	add	r7, sp, #0
+  uint32_t frequency = 0U;
+ 8000b3e:	2300      	movs	r3, #0
+ 8000b40:	607b      	str	r3, [r7, #4]
+
+  /* Get SYSCLK source -------------------------------------------------------*/
+  switch (LL_RCC_GetSysClkSource())
+ 8000b42:	f7ff ff7d 	bl	8000a40 <LL_RCC_GetSysClkSource>
+ 8000b46:	4603      	mov	r3, r0
+ 8000b48:	2b08      	cmp	r3, #8
+ 8000b4a:	d00c      	beq.n	8000b66 <RCC_GetSystemClockFreq+0x2e>
+ 8000b4c:	2b08      	cmp	r3, #8
+ 8000b4e:	d80e      	bhi.n	8000b6e <RCC_GetSystemClockFreq+0x36>
+ 8000b50:	2b00      	cmp	r3, #0
+ 8000b52:	d002      	beq.n	8000b5a <RCC_GetSystemClockFreq+0x22>
+ 8000b54:	2b04      	cmp	r3, #4
+ 8000b56:	d003      	beq.n	8000b60 <RCC_GetSystemClockFreq+0x28>
+ 8000b58:	e009      	b.n	8000b6e <RCC_GetSystemClockFreq+0x36>
+  {
+    case LL_RCC_SYS_CLKSOURCE_STATUS_HSI:  /* HSI used as system clock  source */
+      frequency = HSI_VALUE;
+ 8000b5a:	4b09      	ldr	r3, [pc, #36]	@ (8000b80 <RCC_GetSystemClockFreq+0x48>)
+ 8000b5c:	607b      	str	r3, [r7, #4]
+      break;
+ 8000b5e:	e009      	b.n	8000b74 <RCC_GetSystemClockFreq+0x3c>
+
+    case LL_RCC_SYS_CLKSOURCE_STATUS_HSE:  /* HSE used as system clock  source */
+      frequency = HSE_VALUE;
+ 8000b60:	4b07      	ldr	r3, [pc, #28]	@ (8000b80 <RCC_GetSystemClockFreq+0x48>)
+ 8000b62:	607b      	str	r3, [r7, #4]
+      break;
+ 8000b64:	e006      	b.n	8000b74 <RCC_GetSystemClockFreq+0x3c>
+
+    case LL_RCC_SYS_CLKSOURCE_STATUS_PLL:  /* PLL used as system clock  source */
+      frequency = RCC_PLL_GetFreqDomain_SYS();
+ 8000b66:	f000 f84b 	bl	8000c00 <RCC_PLL_GetFreqDomain_SYS>
+ 8000b6a:	6078      	str	r0, [r7, #4]
+      break;
+ 8000b6c:	e002      	b.n	8000b74 <RCC_GetSystemClockFreq+0x3c>
+
+    default:
+      frequency = HSI_VALUE;
+ 8000b6e:	4b04      	ldr	r3, [pc, #16]	@ (8000b80 <RCC_GetSystemClockFreq+0x48>)
+ 8000b70:	607b      	str	r3, [r7, #4]
+      break;
+ 8000b72:	bf00      	nop
+  }
+
+  return frequency;
+ 8000b74:	687b      	ldr	r3, [r7, #4]
+}
+ 8000b76:	4618      	mov	r0, r3
+ 8000b78:	3708      	adds	r7, #8
+ 8000b7a:	46bd      	mov	sp, r7
+ 8000b7c:	bd80      	pop	{r7, pc}
+ 8000b7e:	bf00      	nop
+ 8000b80:	007a1200 	.word	0x007a1200
+
+08000b84 <RCC_GetHCLKClockFreq>:
+  * @brief  Return HCLK clock frequency
+  * @param  SYSCLK_Frequency SYSCLK clock frequency
+  * @retval HCLK clock frequency (in Hz)
+  */
+uint32_t RCC_GetHCLKClockFreq(uint32_t SYSCLK_Frequency)
+{
+ 8000b84:	b580      	push	{r7, lr}
+ 8000b86:	b082      	sub	sp, #8
+ 8000b88:	af00      	add	r7, sp, #0
+ 8000b8a:	6078      	str	r0, [r7, #4]
+  /* HCLK clock frequency */
+  return __LL_RCC_CALC_HCLK_FREQ(SYSCLK_Frequency, LL_RCC_GetAHBPrescaler());
+ 8000b8c:	f7ff ff64 	bl	8000a58 <LL_RCC_GetAHBPrescaler>
+ 8000b90:	4603      	mov	r3, r0
+ 8000b92:	091b      	lsrs	r3, r3, #4
+ 8000b94:	f003 030f 	and.w	r3, r3, #15
+ 8000b98:	4a04      	ldr	r2, [pc, #16]	@ (8000bac <RCC_GetHCLKClockFreq+0x28>)
+ 8000b9a:	5cd3      	ldrb	r3, [r2, r3]
+ 8000b9c:	461a      	mov	r2, r3
+ 8000b9e:	687b      	ldr	r3, [r7, #4]
+ 8000ba0:	40d3      	lsrs	r3, r2
+}
+ 8000ba2:	4618      	mov	r0, r3
+ 8000ba4:	3708      	adds	r7, #8
+ 8000ba6:	46bd      	mov	sp, r7
+ 8000ba8:	bd80      	pop	{r7, pc}
+ 8000baa:	bf00      	nop
+ 8000bac:	08000f30 	.word	0x08000f30
+
+08000bb0 <RCC_GetPCLK1ClockFreq>:
+  * @brief  Return PCLK1 clock frequency
+  * @param  HCLK_Frequency HCLK clock frequency
+  * @retval PCLK1 clock frequency (in Hz)
+  */
+uint32_t RCC_GetPCLK1ClockFreq(uint32_t HCLK_Frequency)
+{
+ 8000bb0:	b580      	push	{r7, lr}
+ 8000bb2:	b082      	sub	sp, #8
+ 8000bb4:	af00      	add	r7, sp, #0
+ 8000bb6:	6078      	str	r0, [r7, #4]
+  /* PCLK1 clock frequency */
+  return __LL_RCC_CALC_PCLK1_FREQ(HCLK_Frequency, LL_RCC_GetAPB1Prescaler());
+ 8000bb8:	f7ff ff5a 	bl	8000a70 <LL_RCC_GetAPB1Prescaler>
+ 8000bbc:	4603      	mov	r3, r0
+ 8000bbe:	0a1b      	lsrs	r3, r3, #8
+ 8000bc0:	4a04      	ldr	r2, [pc, #16]	@ (8000bd4 <RCC_GetPCLK1ClockFreq+0x24>)
+ 8000bc2:	5cd3      	ldrb	r3, [r2, r3]
+ 8000bc4:	461a      	mov	r2, r3
+ 8000bc6:	687b      	ldr	r3, [r7, #4]
+ 8000bc8:	40d3      	lsrs	r3, r2
+}
+ 8000bca:	4618      	mov	r0, r3
+ 8000bcc:	3708      	adds	r7, #8
+ 8000bce:	46bd      	mov	sp, r7
+ 8000bd0:	bd80      	pop	{r7, pc}
+ 8000bd2:	bf00      	nop
+ 8000bd4:	08000f40 	.word	0x08000f40
+
+08000bd8 <RCC_GetPCLK2ClockFreq>:
+  * @brief  Return PCLK2 clock frequency
+  * @param  HCLK_Frequency HCLK clock frequency
+  * @retval PCLK2 clock frequency (in Hz)
+  */
+uint32_t RCC_GetPCLK2ClockFreq(uint32_t HCLK_Frequency)
+{
+ 8000bd8:	b580      	push	{r7, lr}
+ 8000bda:	b082      	sub	sp, #8
+ 8000bdc:	af00      	add	r7, sp, #0
+ 8000bde:	6078      	str	r0, [r7, #4]
+  /* PCLK2 clock frequency */
+  return __LL_RCC_CALC_PCLK2_FREQ(HCLK_Frequency, LL_RCC_GetAPB2Prescaler());
+ 8000be0:	f7ff ff52 	bl	8000a88 <LL_RCC_GetAPB2Prescaler>
+ 8000be4:	4603      	mov	r3, r0
+ 8000be6:	0adb      	lsrs	r3, r3, #11
+ 8000be8:	4a04      	ldr	r2, [pc, #16]	@ (8000bfc <RCC_GetPCLK2ClockFreq+0x24>)
+ 8000bea:	5cd3      	ldrb	r3, [r2, r3]
+ 8000bec:	461a      	mov	r2, r3
+ 8000bee:	687b      	ldr	r3, [r7, #4]
+ 8000bf0:	40d3      	lsrs	r3, r2
+}
+ 8000bf2:	4618      	mov	r0, r3
+ 8000bf4:	3708      	adds	r7, #8
+ 8000bf6:	46bd      	mov	sp, r7
+ 8000bf8:	bd80      	pop	{r7, pc}
+ 8000bfa:	bf00      	nop
+ 8000bfc:	08000f40 	.word	0x08000f40
+
+08000c00 <RCC_PLL_GetFreqDomain_SYS>:
+/**
+  * @brief  Return PLL clock frequency used for system domain
+  * @retval PLL clock frequency (in Hz)
+  */
+uint32_t RCC_PLL_GetFreqDomain_SYS(void)
+{
+ 8000c00:	b580      	push	{r7, lr}
+ 8000c02:	b082      	sub	sp, #8
+ 8000c04:	af00      	add	r7, sp, #0
+  uint32_t pllinputfreq = 0U, pllsource = 0U;
+ 8000c06:	2300      	movs	r3, #0
+ 8000c08:	607b      	str	r3, [r7, #4]
+ 8000c0a:	2300      	movs	r3, #0
+ 8000c0c:	603b      	str	r3, [r7, #0]
+
+  /* PLL_VCO = (HSE_VALUE, HSI_VALUE or PLL2 / PLL Predivider) * PLL Multiplicator */
+
+  /* Get PLL source */
+  pllsource = LL_RCC_PLL_GetMainSource();
+ 8000c0e:	f7ff ff47 	bl	8000aa0 <LL_RCC_PLL_GetMainSource>
+ 8000c12:	6038      	str	r0, [r7, #0]
+
+  switch (pllsource)
+ 8000c14:	683b      	ldr	r3, [r7, #0]
+ 8000c16:	2b00      	cmp	r3, #0
+ 8000c18:	d004      	beq.n	8000c24 <RCC_PLL_GetFreqDomain_SYS+0x24>
+ 8000c1a:	683b      	ldr	r3, [r7, #0]
+ 8000c1c:	f5b3 3f80 	cmp.w	r3, #65536	@ 0x10000
+ 8000c20:	d003      	beq.n	8000c2a <RCC_PLL_GetFreqDomain_SYS+0x2a>
+ 8000c22:	e00b      	b.n	8000c3c <RCC_PLL_GetFreqDomain_SYS+0x3c>
+  {
+    case LL_RCC_PLLSOURCE_HSI_DIV_2: /* HSI used as PLL clock source */
+      pllinputfreq = HSI_VALUE / 2U;
+ 8000c24:	4b0d      	ldr	r3, [pc, #52]	@ (8000c5c <RCC_PLL_GetFreqDomain_SYS+0x5c>)
+ 8000c26:	607b      	str	r3, [r7, #4]
+      break;
+ 8000c28:	e00b      	b.n	8000c42 <RCC_PLL_GetFreqDomain_SYS+0x42>
+
+    case LL_RCC_PLLSOURCE_HSE:       /* HSE used as PLL clock source */
+      pllinputfreq = HSE_VALUE / (LL_RCC_PLL_GetPrediv() + 1U);
+ 8000c2a:	f7ff ff51 	bl	8000ad0 <LL_RCC_PLL_GetPrediv>
+ 8000c2e:	4603      	mov	r3, r0
+ 8000c30:	3301      	adds	r3, #1
+ 8000c32:	4a0b      	ldr	r2, [pc, #44]	@ (8000c60 <RCC_PLL_GetFreqDomain_SYS+0x60>)
+ 8000c34:	fbb2 f3f3 	udiv	r3, r2, r3
+ 8000c38:	607b      	str	r3, [r7, #4]
+      break;
+ 8000c3a:	e002      	b.n	8000c42 <RCC_PLL_GetFreqDomain_SYS+0x42>
+      pllinputfreq = RCC_PLL2_GetFreqClockFreq() / (LL_RCC_PLL_GetPrediv() + 1U);
+      break;
+#endif /* RCC_PLL2_SUPPORT */
+
+    default:
+      pllinputfreq = HSI_VALUE / 2U;
+ 8000c3c:	4b07      	ldr	r3, [pc, #28]	@ (8000c5c <RCC_PLL_GetFreqDomain_SYS+0x5c>)
+ 8000c3e:	607b      	str	r3, [r7, #4]
+      break;
+ 8000c40:	bf00      	nop
+  }
+  return __LL_RCC_CALC_PLLCLK_FREQ(pllinputfreq, LL_RCC_PLL_GetMultiplicator());
+ 8000c42:	f7ff ff39 	bl	8000ab8 <LL_RCC_PLL_GetMultiplicator>
+ 8000c46:	4603      	mov	r3, r0
+ 8000c48:	0c9b      	lsrs	r3, r3, #18
+ 8000c4a:	3302      	adds	r3, #2
+ 8000c4c:	687a      	ldr	r2, [r7, #4]
+ 8000c4e:	fb02 f303 	mul.w	r3, r2, r3
+}
+ 8000c52:	4618      	mov	r0, r3
+ 8000c54:	3708      	adds	r7, #8
+ 8000c56:	46bd      	mov	sp, r7
+ 8000c58:	bd80      	pop	{r7, pc}
+ 8000c5a:	bf00      	nop
+ 8000c5c:	003d0900 	.word	0x003d0900
+ 8000c60:	007a1200 	.word	0x007a1200
+
+08000c64 <LL_USART_IsEnabled>:
+{
+ 8000c64:	b480      	push	{r7}
+ 8000c66:	b083      	sub	sp, #12
+ 8000c68:	af00      	add	r7, sp, #0
+ 8000c6a:	6078      	str	r0, [r7, #4]
+  return (READ_BIT(USARTx->CR1, USART_CR1_UE) == (USART_CR1_UE));
+ 8000c6c:	687b      	ldr	r3, [r7, #4]
+ 8000c6e:	68db      	ldr	r3, [r3, #12]
+ 8000c70:	f403 5300 	and.w	r3, r3, #8192	@ 0x2000
+ 8000c74:	f5b3 5f00 	cmp.w	r3, #8192	@ 0x2000
+ 8000c78:	bf0c      	ite	eq
+ 8000c7a:	2301      	moveq	r3, #1
+ 8000c7c:	2300      	movne	r3, #0
+ 8000c7e:	b2db      	uxtb	r3, r3
+}
+ 8000c80:	4618      	mov	r0, r3
+ 8000c82:	370c      	adds	r7, #12
+ 8000c84:	46bd      	mov	sp, r7
+ 8000c86:	bc80      	pop	{r7}
+ 8000c88:	4770      	bx	lr
+
+08000c8a <LL_USART_SetStopBitsLength>:
+{
+ 8000c8a:	b480      	push	{r7}
+ 8000c8c:	b083      	sub	sp, #12
+ 8000c8e:	af00      	add	r7, sp, #0
+ 8000c90:	6078      	str	r0, [r7, #4]
+ 8000c92:	6039      	str	r1, [r7, #0]
+  MODIFY_REG(USARTx->CR2, USART_CR2_STOP, StopBits);
+ 8000c94:	687b      	ldr	r3, [r7, #4]
+ 8000c96:	691b      	ldr	r3, [r3, #16]
+ 8000c98:	f423 5240 	bic.w	r2, r3, #12288	@ 0x3000
+ 8000c9c:	683b      	ldr	r3, [r7, #0]
+ 8000c9e:	431a      	orrs	r2, r3
+ 8000ca0:	687b      	ldr	r3, [r7, #4]
+ 8000ca2:	611a      	str	r2, [r3, #16]
+}
+ 8000ca4:	bf00      	nop
+ 8000ca6:	370c      	adds	r7, #12
+ 8000ca8:	46bd      	mov	sp, r7
+ 8000caa:	bc80      	pop	{r7}
+ 8000cac:	4770      	bx	lr
+
+08000cae <LL_USART_SetHWFlowCtrl>:
+{
+ 8000cae:	b480      	push	{r7}
+ 8000cb0:	b083      	sub	sp, #12
+ 8000cb2:	af00      	add	r7, sp, #0
+ 8000cb4:	6078      	str	r0, [r7, #4]
+ 8000cb6:	6039      	str	r1, [r7, #0]
+  MODIFY_REG(USARTx->CR3, USART_CR3_RTSE | USART_CR3_CTSE, HardwareFlowControl);
+ 8000cb8:	687b      	ldr	r3, [r7, #4]
+ 8000cba:	695b      	ldr	r3, [r3, #20]
+ 8000cbc:	f423 7240 	bic.w	r2, r3, #768	@ 0x300
+ 8000cc0:	683b      	ldr	r3, [r7, #0]
+ 8000cc2:	431a      	orrs	r2, r3
+ 8000cc4:	687b      	ldr	r3, [r7, #4]
+ 8000cc6:	615a      	str	r2, [r3, #20]
+}
+ 8000cc8:	bf00      	nop
+ 8000cca:	370c      	adds	r7, #12
+ 8000ccc:	46bd      	mov	sp, r7
+ 8000cce:	bc80      	pop	{r7}
+ 8000cd0:	4770      	bx	lr
+	...
+
+08000cd4 <LL_USART_SetBaudRate>:
+{
+ 8000cd4:	b480      	push	{r7}
+ 8000cd6:	b085      	sub	sp, #20
+ 8000cd8:	af00      	add	r7, sp, #0
+ 8000cda:	60f8      	str	r0, [r7, #12]
+ 8000cdc:	60b9      	str	r1, [r7, #8]
+ 8000cde:	607a      	str	r2, [r7, #4]
+  USARTx->BRR = (uint16_t)(__LL_USART_DIV_SAMPLING16(PeriphClk, BaudRate));
+ 8000ce0:	68ba      	ldr	r2, [r7, #8]
+ 8000ce2:	4613      	mov	r3, r2
+ 8000ce4:	009b      	lsls	r3, r3, #2
+ 8000ce6:	4413      	add	r3, r2
+ 8000ce8:	009a      	lsls	r2, r3, #2
+ 8000cea:	441a      	add	r2, r3
+ 8000cec:	687b      	ldr	r3, [r7, #4]
+ 8000cee:	009b      	lsls	r3, r3, #2
+ 8000cf0:	fbb2 f3f3 	udiv	r3, r2, r3
+ 8000cf4:	4a25      	ldr	r2, [pc, #148]	@ (8000d8c <LL_USART_SetBaudRate+0xb8>)
+ 8000cf6:	fba2 2303 	umull	r2, r3, r2, r3
+ 8000cfa:	095b      	lsrs	r3, r3, #5
+ 8000cfc:	b29b      	uxth	r3, r3
+ 8000cfe:	011b      	lsls	r3, r3, #4
+ 8000d00:	b299      	uxth	r1, r3
+ 8000d02:	68ba      	ldr	r2, [r7, #8]
+ 8000d04:	4613      	mov	r3, r2
+ 8000d06:	009b      	lsls	r3, r3, #2
+ 8000d08:	4413      	add	r3, r2
+ 8000d0a:	009a      	lsls	r2, r3, #2
+ 8000d0c:	441a      	add	r2, r3
+ 8000d0e:	687b      	ldr	r3, [r7, #4]
+ 8000d10:	009b      	lsls	r3, r3, #2
+ 8000d12:	fbb2 f2f3 	udiv	r2, r2, r3
+ 8000d16:	4b1d      	ldr	r3, [pc, #116]	@ (8000d8c <LL_USART_SetBaudRate+0xb8>)
+ 8000d18:	fba3 0302 	umull	r0, r3, r3, r2
+ 8000d1c:	095b      	lsrs	r3, r3, #5
+ 8000d1e:	2064      	movs	r0, #100	@ 0x64
+ 8000d20:	fb00 f303 	mul.w	r3, r0, r3
+ 8000d24:	1ad3      	subs	r3, r2, r3
+ 8000d26:	011b      	lsls	r3, r3, #4
+ 8000d28:	3332      	adds	r3, #50	@ 0x32
+ 8000d2a:	4a18      	ldr	r2, [pc, #96]	@ (8000d8c <LL_USART_SetBaudRate+0xb8>)
+ 8000d2c:	fba2 2303 	umull	r2, r3, r2, r3
+ 8000d30:	095b      	lsrs	r3, r3, #5
+ 8000d32:	b29b      	uxth	r3, r3
+ 8000d34:	f003 03f0 	and.w	r3, r3, #240	@ 0xf0
+ 8000d38:	b29b      	uxth	r3, r3
+ 8000d3a:	440b      	add	r3, r1
+ 8000d3c:	b299      	uxth	r1, r3
+ 8000d3e:	68ba      	ldr	r2, [r7, #8]
+ 8000d40:	4613      	mov	r3, r2
+ 8000d42:	009b      	lsls	r3, r3, #2
+ 8000d44:	4413      	add	r3, r2
+ 8000d46:	009a      	lsls	r2, r3, #2
+ 8000d48:	441a      	add	r2, r3
+ 8000d4a:	687b      	ldr	r3, [r7, #4]
+ 8000d4c:	009b      	lsls	r3, r3, #2
+ 8000d4e:	fbb2 f2f3 	udiv	r2, r2, r3
+ 8000d52:	4b0e      	ldr	r3, [pc, #56]	@ (8000d8c <LL_USART_SetBaudRate+0xb8>)
+ 8000d54:	fba3 0302 	umull	r0, r3, r3, r2
+ 8000d58:	095b      	lsrs	r3, r3, #5
+ 8000d5a:	2064      	movs	r0, #100	@ 0x64
+ 8000d5c:	fb00 f303 	mul.w	r3, r0, r3
+ 8000d60:	1ad3      	subs	r3, r2, r3
+ 8000d62:	011b      	lsls	r3, r3, #4
+ 8000d64:	3332      	adds	r3, #50	@ 0x32
+ 8000d66:	4a09      	ldr	r2, [pc, #36]	@ (8000d8c <LL_USART_SetBaudRate+0xb8>)
+ 8000d68:	fba2 2303 	umull	r2, r3, r2, r3
+ 8000d6c:	095b      	lsrs	r3, r3, #5
+ 8000d6e:	b29b      	uxth	r3, r3
+ 8000d70:	f003 030f 	and.w	r3, r3, #15
+ 8000d74:	b29b      	uxth	r3, r3
+ 8000d76:	440b      	add	r3, r1
+ 8000d78:	b29b      	uxth	r3, r3
+ 8000d7a:	461a      	mov	r2, r3
+ 8000d7c:	68fb      	ldr	r3, [r7, #12]
+ 8000d7e:	609a      	str	r2, [r3, #8]
+}
+ 8000d80:	bf00      	nop
+ 8000d82:	3714      	adds	r7, #20
+ 8000d84:	46bd      	mov	sp, r7
+ 8000d86:	bc80      	pop	{r7}
+ 8000d88:	4770      	bx	lr
+ 8000d8a:	bf00      	nop
+ 8000d8c:	51eb851f 	.word	0x51eb851f
+
+08000d90 <LL_USART_Init>:
+  * @retval An ErrorStatus enumeration value:
+  *          - SUCCESS: USART registers are initialized according to USART_InitStruct content
+  *          - ERROR: Problem occurred during USART Registers initialization
+  */
+ErrorStatus LL_USART_Init(USART_TypeDef *USARTx, const LL_USART_InitTypeDef *USART_InitStruct)
+{
+ 8000d90:	b580      	push	{r7, lr}
+ 8000d92:	b088      	sub	sp, #32
+ 8000d94:	af00      	add	r7, sp, #0
+ 8000d96:	6078      	str	r0, [r7, #4]
+ 8000d98:	6039      	str	r1, [r7, #0]
+  ErrorStatus status = ERROR;
+ 8000d9a:	2301      	movs	r3, #1
+ 8000d9c:	77fb      	strb	r3, [r7, #31]
+  uint32_t periphclk = LL_RCC_PERIPH_FREQUENCY_NO;
+ 8000d9e:	2300      	movs	r3, #0
+ 8000da0:	61bb      	str	r3, [r7, #24]
+  assert_param(IS_LL_USART_OVERSAMPLING(USART_InitStruct->OverSampling));
+#endif /* USART_OverSampling_Feature */
+
+  /* USART needs to be in disabled state, in order to be able to configure some bits in
+     CRx registers */
+  if (LL_USART_IsEnabled(USARTx) == 0U)
+ 8000da2:	6878      	ldr	r0, [r7, #4]
+ 8000da4:	f7ff ff5e 	bl	8000c64 <LL_USART_IsEnabled>
+ 8000da8:	4603      	mov	r3, r0
+ 8000daa:	2b00      	cmp	r3, #0
+ 8000dac:	d145      	bne.n	8000e3a <LL_USART_Init+0xaa>
+               (USART_CR1_M | USART_CR1_PCE | USART_CR1_PS |
+                USART_CR1_TE | USART_CR1_RE | USART_CR1_OVER8),
+               (USART_InitStruct->DataWidth | USART_InitStruct->Parity |
+                USART_InitStruct->TransferDirection | USART_InitStruct->OverSampling));
+#else
+    MODIFY_REG(USARTx->CR1,
+ 8000dae:	687b      	ldr	r3, [r7, #4]
+ 8000db0:	68db      	ldr	r3, [r3, #12]
+ 8000db2:	f423 53b0 	bic.w	r3, r3, #5632	@ 0x1600
+ 8000db6:	f023 030c 	bic.w	r3, r3, #12
+ 8000dba:	683a      	ldr	r2, [r7, #0]
+ 8000dbc:	6851      	ldr	r1, [r2, #4]
+ 8000dbe:	683a      	ldr	r2, [r7, #0]
+ 8000dc0:	68d2      	ldr	r2, [r2, #12]
+ 8000dc2:	4311      	orrs	r1, r2
+ 8000dc4:	683a      	ldr	r2, [r7, #0]
+ 8000dc6:	6912      	ldr	r2, [r2, #16]
+ 8000dc8:	430a      	orrs	r2, r1
+ 8000dca:	431a      	orrs	r2, r3
+ 8000dcc:	687b      	ldr	r3, [r7, #4]
+ 8000dce:	60da      	str	r2, [r3, #12]
+    /*---------------------------- USART CR2 Configuration -----------------------
+     * Configure USARTx CR2 (Stop bits) with parameters:
+     * - Stop Bits:          USART_CR2_STOP bits according to USART_InitStruct->StopBits value.
+     * - CLKEN, CPOL, CPHA and LBCL bits are to be configured using LL_USART_ClockInit().
+     */
+    LL_USART_SetStopBitsLength(USARTx, USART_InitStruct->StopBits);
+ 8000dd0:	683b      	ldr	r3, [r7, #0]
+ 8000dd2:	689b      	ldr	r3, [r3, #8]
+ 8000dd4:	4619      	mov	r1, r3
+ 8000dd6:	6878      	ldr	r0, [r7, #4]
+ 8000dd8:	f7ff ff57 	bl	8000c8a <LL_USART_SetStopBitsLength>
+
+    /*---------------------------- USART CR3 Configuration -----------------------
+     * Configure USARTx CR3 (Hardware Flow Control) with parameters:
+     * - HardwareFlowControl: USART_CR3_RTSE, USART_CR3_CTSE bits according to USART_InitStruct->HardwareFlowControl value.
+     */
+    LL_USART_SetHWFlowCtrl(USARTx, USART_InitStruct->HardwareFlowControl);
+ 8000ddc:	683b      	ldr	r3, [r7, #0]
+ 8000dde:	695b      	ldr	r3, [r3, #20]
+ 8000de0:	4619      	mov	r1, r3
+ 8000de2:	6878      	ldr	r0, [r7, #4]
+ 8000de4:	f7ff ff63 	bl	8000cae <LL_USART_SetHWFlowCtrl>
+
+    /*---------------------------- USART BRR Configuration -----------------------
+     * Retrieve Clock frequency used for USART Peripheral
+     */
+    LL_RCC_GetSystemClocksFreq(&rcc_clocks);
+ 8000de8:	f107 0308 	add.w	r3, r7, #8
+ 8000dec:	4618      	mov	r0, r3
+ 8000dee:	f7ff fe7d 	bl	8000aec <LL_RCC_GetSystemClocksFreq>
+    if (USARTx == USART1)
+ 8000df2:	687b      	ldr	r3, [r7, #4]
+ 8000df4:	4a13      	ldr	r2, [pc, #76]	@ (8000e44 <LL_USART_Init+0xb4>)
+ 8000df6:	4293      	cmp	r3, r2
+ 8000df8:	d102      	bne.n	8000e00 <LL_USART_Init+0x70>
+    {
+      periphclk = rcc_clocks.PCLK2_Frequency;
+ 8000dfa:	697b      	ldr	r3, [r7, #20]
+ 8000dfc:	61bb      	str	r3, [r7, #24]
+ 8000dfe:	e00c      	b.n	8000e1a <LL_USART_Init+0x8a>
+    }
+    else if (USARTx == USART2)
+ 8000e00:	687b      	ldr	r3, [r7, #4]
+ 8000e02:	4a11      	ldr	r2, [pc, #68]	@ (8000e48 <LL_USART_Init+0xb8>)
+ 8000e04:	4293      	cmp	r3, r2
+ 8000e06:	d102      	bne.n	8000e0e <LL_USART_Init+0x7e>
+    {
+      periphclk = rcc_clocks.PCLK1_Frequency;
+ 8000e08:	693b      	ldr	r3, [r7, #16]
+ 8000e0a:	61bb      	str	r3, [r7, #24]
+ 8000e0c:	e005      	b.n	8000e1a <LL_USART_Init+0x8a>
+    }
+#if defined(USART3)
+    else if (USARTx == USART3)
+ 8000e0e:	687b      	ldr	r3, [r7, #4]
+ 8000e10:	4a0e      	ldr	r2, [pc, #56]	@ (8000e4c <LL_USART_Init+0xbc>)
+ 8000e12:	4293      	cmp	r3, r2
+ 8000e14:	d101      	bne.n	8000e1a <LL_USART_Init+0x8a>
+    {
+      periphclk = rcc_clocks.PCLK1_Frequency;
+ 8000e16:	693b      	ldr	r3, [r7, #16]
+ 8000e18:	61bb      	str	r3, [r7, #24]
+
+    /* Configure the USART Baud Rate :
+       - valid baud rate value (different from 0) is required
+       - Peripheral clock as returned by RCC service, should be valid (different from 0).
+    */
+    if ((periphclk != LL_RCC_PERIPH_FREQUENCY_NO)
+ 8000e1a:	69bb      	ldr	r3, [r7, #24]
+ 8000e1c:	2b00      	cmp	r3, #0
+ 8000e1e:	d00c      	beq.n	8000e3a <LL_USART_Init+0xaa>
+        && (USART_InitStruct->BaudRate != 0U))
+ 8000e20:	683b      	ldr	r3, [r7, #0]
+ 8000e22:	681b      	ldr	r3, [r3, #0]
+ 8000e24:	2b00      	cmp	r3, #0
+ 8000e26:	d008      	beq.n	8000e3a <LL_USART_Init+0xaa>
+    {
+      status = SUCCESS;
+ 8000e28:	2300      	movs	r3, #0
+ 8000e2a:	77fb      	strb	r3, [r7, #31]
+                           USART_InitStruct->OverSampling,
+                           USART_InitStruct->BaudRate);
+#else
+      LL_USART_SetBaudRate(USARTx,
+                           periphclk,
+                           USART_InitStruct->BaudRate);
+ 8000e2c:	683b      	ldr	r3, [r7, #0]
+ 8000e2e:	681b      	ldr	r3, [r3, #0]
+      LL_USART_SetBaudRate(USARTx,
+ 8000e30:	461a      	mov	r2, r3
+ 8000e32:	69b9      	ldr	r1, [r7, #24]
+ 8000e34:	6878      	ldr	r0, [r7, #4]
+ 8000e36:	f7ff ff4d 	bl	8000cd4 <LL_USART_SetBaudRate>
+      assert_param(IS_LL_USART_BRR_MIN(USARTx->BRR));
+    }
+  }
+  /* Endif (=> USART not in Disabled state => return ERROR) */
+
+  return (status);
+ 8000e3a:	7ffb      	ldrb	r3, [r7, #31]
+}
+ 8000e3c:	4618      	mov	r0, r3
+ 8000e3e:	3720      	adds	r7, #32
+ 8000e40:	46bd      	mov	sp, r7
+ 8000e42:	bd80      	pop	{r7, pc}
+ 8000e44:	40013800 	.word	0x40013800
+ 8000e48:	40004400 	.word	0x40004400
+ 8000e4c:	40004800 	.word	0x40004800
+
+08000e50 <LL_InitTick>:
+  *         configuration by calling this function, for a delay use rather osDelay RTOS service.
+  * @param  Ticks Frequency of Ticks (Hz)
+  * @retval None
+  */
+__STATIC_INLINE void LL_InitTick(uint32_t HCLKFrequency, uint32_t Ticks)
+{
+ 8000e50:	b480      	push	{r7}
+ 8000e52:	b083      	sub	sp, #12
+ 8000e54:	af00      	add	r7, sp, #0
+ 8000e56:	6078      	str	r0, [r7, #4]
+ 8000e58:	6039      	str	r1, [r7, #0]
+  /* Configure the SysTick to have interrupt in 1ms time base */
+  SysTick->LOAD  = (uint32_t)((HCLKFrequency / Ticks) - 1UL);  /* set reload register */
+ 8000e5a:	687a      	ldr	r2, [r7, #4]
+ 8000e5c:	683b      	ldr	r3, [r7, #0]
+ 8000e5e:	fbb2 f3f3 	udiv	r3, r2, r3
+ 8000e62:	4a07      	ldr	r2, [pc, #28]	@ (8000e80 <LL_InitTick+0x30>)
+ 8000e64:	3b01      	subs	r3, #1
+ 8000e66:	6053      	str	r3, [r2, #4]
+  SysTick->VAL   = 0UL;                                       /* Load the SysTick Counter Value */
+ 8000e68:	4b05      	ldr	r3, [pc, #20]	@ (8000e80 <LL_InitTick+0x30>)
+ 8000e6a:	2200      	movs	r2, #0
+ 8000e6c:	609a      	str	r2, [r3, #8]
+  SysTick->CTRL  = SysTick_CTRL_CLKSOURCE_Msk |
+ 8000e6e:	4b04      	ldr	r3, [pc, #16]	@ (8000e80 <LL_InitTick+0x30>)
+ 8000e70:	2205      	movs	r2, #5
+ 8000e72:	601a      	str	r2, [r3, #0]
+                   SysTick_CTRL_ENABLE_Msk;                   /* Enable the Systick Timer */
+}
+ 8000e74:	bf00      	nop
+ 8000e76:	370c      	adds	r7, #12
+ 8000e78:	46bd      	mov	sp, r7
+ 8000e7a:	bc80      	pop	{r7}
+ 8000e7c:	4770      	bx	lr
+ 8000e7e:	bf00      	nop
+ 8000e80:	e000e010 	.word	0xe000e010
+
+08000e84 <LL_Init1msTick>:
+  * @param  HCLKFrequency HCLK frequency in Hz
+  * @note   HCLK frequency can be calculated thanks to RCC helper macro or function @ref LL_RCC_GetSystemClocksFreq
+  * @retval None
+  */
+void LL_Init1msTick(uint32_t HCLKFrequency)
+{
+ 8000e84:	b580      	push	{r7, lr}
+ 8000e86:	b082      	sub	sp, #8
+ 8000e88:	af00      	add	r7, sp, #0
+ 8000e8a:	6078      	str	r0, [r7, #4]
+  /* Use frequency provided in argument */
+  LL_InitTick(HCLKFrequency, 1000U);
+ 8000e8c:	f44f 717a 	mov.w	r1, #1000	@ 0x3e8
+ 8000e90:	6878      	ldr	r0, [r7, #4]
+ 8000e92:	f7ff ffdd 	bl	8000e50 <LL_InitTick>
+}
+ 8000e96:	bf00      	nop
+ 8000e98:	3708      	adds	r7, #8
+ 8000e9a:	46bd      	mov	sp, r7
+ 8000e9c:	bd80      	pop	{r7, pc}
+	...
+
+08000ea0 <LL_SetSystemCoreClock>:
+  * @note   Variable can be calculated also through SystemCoreClockUpdate function.
+  * @param  HCLKFrequency HCLK frequency in Hz (can be calculated thanks to RCC helper macro)
+  * @retval None
+  */
+void LL_SetSystemCoreClock(uint32_t HCLKFrequency)
+{
+ 8000ea0:	b480      	push	{r7}
+ 8000ea2:	b083      	sub	sp, #12
+ 8000ea4:	af00      	add	r7, sp, #0
+ 8000ea6:	6078      	str	r0, [r7, #4]
+  /* HCLK clock frequency */
+  SystemCoreClock = HCLKFrequency;
+ 8000ea8:	4a03      	ldr	r2, [pc, #12]	@ (8000eb8 <LL_SetSystemCoreClock+0x18>)
+ 8000eaa:	687b      	ldr	r3, [r7, #4]
+ 8000eac:	6013      	str	r3, [r2, #0]
+}
+ 8000eae:	bf00      	nop
+ 8000eb0:	370c      	adds	r7, #12
+ 8000eb2:	46bd      	mov	sp, r7
+ 8000eb4:	bc80      	pop	{r7}
+ 8000eb6:	4770      	bx	lr
+ 8000eb8:	20000000 	.word	0x20000000
+
+08000ebc <__libc_init_array>:
+ 8000ebc:	b570      	push	{r4, r5, r6, lr}
+ 8000ebe:	2600      	movs	r6, #0
+ 8000ec0:	4d0c      	ldr	r5, [pc, #48]	@ (8000ef4 <__libc_init_array+0x38>)
+ 8000ec2:	4c0d      	ldr	r4, [pc, #52]	@ (8000ef8 <__libc_init_array+0x3c>)
+ 8000ec4:	1b64      	subs	r4, r4, r5
+ 8000ec6:	10a4      	asrs	r4, r4, #2
+ 8000ec8:	42a6      	cmp	r6, r4
+ 8000eca:	d109      	bne.n	8000ee0 <__libc_init_array+0x24>
+ 8000ecc:	f000 f81a 	bl	8000f04 <_init>
+ 8000ed0:	2600      	movs	r6, #0
+ 8000ed2:	4d0a      	ldr	r5, [pc, #40]	@ (8000efc <__libc_init_array+0x40>)
+ 8000ed4:	4c0a      	ldr	r4, [pc, #40]	@ (8000f00 <__libc_init_array+0x44>)
+ 8000ed6:	1b64      	subs	r4, r4, r5
+ 8000ed8:	10a4      	asrs	r4, r4, #2
+ 8000eda:	42a6      	cmp	r6, r4
+ 8000edc:	d105      	bne.n	8000eea <__libc_init_array+0x2e>
+ 8000ede:	bd70      	pop	{r4, r5, r6, pc}
+ 8000ee0:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000ee4:	4798      	blx	r3
+ 8000ee6:	3601      	adds	r6, #1
+ 8000ee8:	e7ee      	b.n	8000ec8 <__libc_init_array+0xc>
+ 8000eea:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000eee:	4798      	blx	r3
+ 8000ef0:	3601      	adds	r6, #1
+ 8000ef2:	e7f2      	b.n	8000eda <__libc_init_array+0x1e>
+ 8000ef4:	08000f48 	.word	0x08000f48
+ 8000ef8:	08000f48 	.word	0x08000f48
+ 8000efc:	08000f48 	.word	0x08000f48
+ 8000f00:	08000f4c 	.word	0x08000f4c
+
+08000f04 <_init>:
+ 8000f04:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000f06:	bf00      	nop
+ 8000f08:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000f0a:	bc08      	pop	{r3}
+ 8000f0c:	469e      	mov	lr, r3
+ 8000f0e:	4770      	bx	lr
+
+08000f10 <_fini>:
+ 8000f10:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000f12:	bf00      	nop
+ 8000f14:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000f16:	bc08      	pop	{r3}
+ 8000f18:	469e      	mov	lr, r3
+ 8000f1a:	4770      	bx	lr

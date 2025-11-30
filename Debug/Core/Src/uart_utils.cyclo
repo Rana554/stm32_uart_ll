@@ -1,0 +1,4 @@
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_usart.h:1862:26:LL_USART_IsActiveFlag_TXE	1
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_usart.h:2474:22:LL_USART_TransmitData8	1
+../Core/Src/uart_utils.c:9:6:UART_SendString	3
+../Core/Src/uart_utils.c:18:6:UART_SendInt	7
